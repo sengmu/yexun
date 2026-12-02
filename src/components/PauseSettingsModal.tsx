@@ -15,6 +15,7 @@ import { handleCandlelightMove, XuanCornerMount } from './XuanOrnaments';
 
 interface PauseSettingsModalProps {
   open: boolean;
+  volMus: number;
   volAmb: number;
   volFx: number;
   volMute: boolean;
@@ -34,6 +35,7 @@ interface PauseSettingsModalProps {
   onReturnTitle: () => void;
   onOpenArchive: () => void;
   onCapturePostcard: () => void;
+  onMusChange: (val: number) => void;
   onAmbChange: (val: number) => void;
   onFxChange: (val: number) => void;
   onToggleMute: () => void;
@@ -51,6 +53,7 @@ interface PauseSettingsModalProps {
 
 export function PauseSettingsModal({
   open,
+  volMus,
   volAmb,
   volFx,
   volMute,
@@ -70,6 +73,7 @@ export function PauseSettingsModal({
   onReturnTitle,
   onOpenArchive,
   onCapturePostcard,
+  onMusChange,
   onAmbChange,
   onFxChange,
   onToggleMute,
@@ -243,6 +247,21 @@ export function PauseSettingsModal({
             </div>
 
             <div className="space-y-3">
+              <label className="flex items-center gap-3">
+                <span className="w-16 shrink-0 text-xs text-[#d1dce6]">配乐</span>
+                <input
+                  type="range"
+                  min={0}
+                  max={100}
+                  value={Math.round(volMus * 100)}
+                  onChange={(e) => onMusChange(Number(e.target.value) / 100)}
+                  className="yexun-slider flex-1 cursor-pointer"
+                />
+                <span className="w-10 shrink-0 text-right text-xs text-[#d6be8e] tabular-nums">
+                  {Math.round(volMus * 100)}%
+                </span>
+              </label>
+
               <label className="flex items-center gap-3">
                 <span className="w-16 shrink-0 text-xs text-[#d1dce6]">环境音</span>
                 <input

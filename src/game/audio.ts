@@ -13,10 +13,22 @@ interface AmbChannel {
   target: number;
 }
 
+interface BgmDeck {
+  kind: string;
+  source: AudioBufferSourceNode | null;
+  gain: GainNode;
+  level: number;
+  target: number;
+}
+
+export const BGM_DB = -11.5;
+
 export class YexunAudio {
   private ctx: AudioContext | null = null;
   private ambBus: GainNode | null = null;
   private ambFilter: BiquadFilterNode | null = null;
+  private musBus: GainNode | null = null;
+  private musFilter: BiquadFilterNode | null = null;
   private fxBus: GainNode | null = null;
   private buffers = new Map<string, AudioBuffer>();
   private loading = new Map<string, Promise<AudioBuffer | null>>();
@@ -25,6 +37,11 @@ export class YexunAudio {
     realm: null,
     spirit: null,
   };
+  private bgmDecks: [BgmDeck | null, BgmDeck | null] = [null, null];
+  private activeBgmSlot: 0 | 1 = 0;
+  private desiredBgmKind: string | null = null;
+  private musDuckTimer = 0;
+  private musDialogueDuck = false;
   private ambOn = false;
   private desiredAmbKinds: Record<"realm" | "spirit", string> = {
     realm: "amb_realm",
@@ -35,6 +52,7 @@ export class YexunAudio {
     spirit: 0,
   };
 
+  public volMus = 0.75;
   public volAmb = 0.8;
   public volFx = 0.9;
   public volMute = false;
@@ -118,11 +136,18 @@ export class YexunAudio {
       this.ambFilter.type = "lowpass";
       this.ambFilter.frequency.value = 14000;
       this.ambFilter.Q.value = 0.85;
+      this.musBus = this.ctx.createGain();
+      this.musFilter = this.ctx.createBiquadFilter();
+      this.musFilter.type = "lowpass";
+      this.musFilter.frequency.value = 16000;
+      this.musFilter.Q.value = 0.7;
       this.fxBus = this.ctx.createGain();
       this.ambBus.connect(this.ambFilter);
       this.ambFilter.connect(this.ctx.destination);
+      this.musBus.connect(this.musFilter);
+      this.musFilter.connect(this.ctx.destination);
       this.fxBus.connect(this.ctx.destination);
-      this.applyVolumes();
+      this.applyVolumes(true);
     }
     if (this.ctx.state === "suspended" && !this.shouldSuspend()) {
       this.ctx.resume().catch(() => {});
@@ -138,6 +163,9 @@ export class YexunAudio {
     if (this.ambOn) {
       this.syncAmbSources();
     }
+    if (this.desiredBgmKind) {
+      this.syncBgmDeck();
+    }
     if (this.pendingPreloadKinds.size > 0) {
       const queued = Array.from(this.pendingPreloadKinds);
       this.pendingPreloadKinds.clear();
@@ -148,18 +176,30 @@ export class YexunAudio {
   public applyVolumes(immediate = false): void {
     if (!this.ambBus || !this.fxBus) return;
     const pauseDuck = this.paused ? (this.previewKind ? 0.08 : 0.42) : 1.0;
+    const musPauseDuck = this.paused ? (this.previewKind ? 0.05 : 0.48) : 1.0;
+    const musTransientDuck = this.musDuckTimer > 0 ? 0.46 : this.musDialogueDuck ? 0.68 : 1.0;
     const ambVal = (this.volMute || this.volAmb <= 0.001 ? 0 : this.volAmb) * pauseDuck;
+    const musVal = (this.volMute || this.volMus <= 0.001 ? 0 : this.volMus) * musPauseDuck * musTransientDuck;
     const fxVal = this.volMute || this.volFx <= 0.001 ? 0 : this.volFx;
-    const previewVal = this.volMute || this.volAmb <= 0.001 ? 0 : Math.max(0.28, this.volAmb) * 0.85;
+    const isBgmPreview = Boolean(this.previewKind && this.previewKind.startsWith("bgm_"));
+    const basePreviewVol = isBgmPreview ? this.volMus : this.volAmb;
+    const previewVal =
+      this.volMute || basePreviewVol <= 0.001 ? 0 : Math.max(0.28, basePreviewVol) * 0.88;
     if (this.ctx && !immediate && typeof this.ambBus.gain.setTargetAtTime === "function") {
       const now = this.ctx.currentTime;
       this.ambBus.gain.setTargetAtTime(ambVal, now, 0.032);
+      if (this.musBus) {
+        this.musBus.gain.setTargetAtTime(musVal, now, 0.065);
+      }
       this.fxBus.gain.setTargetAtTime(fxVal, now, 0.024);
       if (this.previewGain) {
         this.previewGain.gain.setTargetAtTime(previewVal, now, 0.04);
       }
     } else {
       this.ambBus.gain.value = ambVal;
+      if (this.musBus) {
+        this.musBus.gain.value = musVal;
+      }
       this.fxBus.gain.value = fxVal;
       if (this.previewGain) {
         this.previewGain.gain.value = previewVal;
@@ -180,15 +220,20 @@ export class YexunAudio {
 
   private syncPauseVeil(): void {
     this.applyVolumes();
-    if (this.ambFilter && this.ctx && this.ctx.state === "running") {
+    if (this.ctx && this.ctx.state === "running") {
       const now = this.ctx.currentTime;
-      if (this.paused) {
-        // Velvety muffled street acoustics while Pause Modal or Codex Drawer is open
-        this.ambFilter.frequency.setTargetAtTime(520, now, 0.07);
-        this.ambFilter.Q.setTargetAtTime(0.65, now, 0.07);
-      } else {
-        this.ambFilter.frequency.setTargetAtTime(14000, now, 0.09);
-        this.ambFilter.Q.setTargetAtTime(0.82, now, 0.09);
+      if (this.ambFilter) {
+        if (this.paused) {
+          // Velvety muffled street acoustics while Pause Modal or Codex Drawer is open
+          this.ambFilter.frequency.setTargetAtTime(520, now, 0.07);
+          this.ambFilter.Q.setTargetAtTime(0.65, now, 0.07);
+        } else {
+          this.ambFilter.frequency.setTargetAtTime(14000, now, 0.09);
+          this.ambFilter.Q.setTargetAtTime(0.82, now, 0.09);
+        }
+      }
+      if (this.musFilter) {
+        this.musFilter.frequency.setTargetAtTime(this.paused ? 950 : 16000, now, 0.08);
       }
     }
   }
@@ -211,7 +256,7 @@ export class YexunAudio {
     return this.previewKind;
   }
 
-  /** Auditions a chapter ambience loop cleanly inside the Codex Soundscape Jukebox */
+  /** Auditions a chapter ambience or BGM loop cleanly inside the Codex Soundscape Jukebox */
   public startSoundscapePreview(kind: string): void {
     this.unlock();
     const ctx = this.ensureContext();
@@ -230,7 +275,8 @@ export class YexunAudio {
       src.buffer = buf;
       src.loop = true;
       const g = this.ctx.createGain();
-      const targetVol = this.volMute || this.volAmb <= 0.001 ? 0 : Math.max(0.28, this.volAmb) * 0.85;
+      const baseVol = kind.startsWith("bgm_") ? this.volMus : this.volAmb;
+      const targetVol = this.volMute || baseVol <= 0.001 ? 0 : Math.max(0.28, baseVol) * 0.88;
       const now = this.ctx.currentTime;
       g.gain.setValueAtTime(0.0001, now);
       g.gain.setTargetAtTime(targetVol, now, 0.08);
@@ -318,11 +364,14 @@ export class YexunAudio {
     this.pendingPreloadKinds.clear();
     this.stopSoundscapePreview(true);
     this.stopAmbience();
+    this.stopBgm();
     if (this.ctx) {
       this.ctx.close().catch(() => {});
       this.ctx = null;
       this.ambBus = null;
       this.ambFilter = null;
+      this.musBus = null;
+      this.musFilter = null;
       this.fxBus = null;
     }
   }
@@ -357,6 +406,10 @@ export class YexunAudio {
   public playFx(kind: string, db: number = FX_DB, pitch = 1.0, stereoPan = 0, distAtten = 1.0): void {
     const ctx = this.ensureContext();
     if (!ctx || !this.fxBus) return;
+    if (kind === "boom" || kind === "crackers" || kind === "gong" || kind === "deepgong") {
+      this.musDuckTimer = Math.max(this.musDuckTimer, 0.45);
+      this.applyVolumes();
+    }
     const gainVal = dbToLinear(db);
     this.loadBuffer(kind).then((buf) => {
       if (!buf || !this.ctx || !this.fxBus) return;
@@ -2237,107 +2290,126 @@ export class YexunAudio {
     }
   }
 
-  /** Restrained Chaoshan nocturnal pentatonic pluck / Spirit harmonic routed through ambBus */
-  private playFolkMotif(chapter: number, spiritMix: number, duck = 1.0): void {
-    if (this.volMute || this.volAmb <= 0.001 || this.paused) return;
-    if (!this.ctx || !this.ambBus || this.ctx.state !== "running") return;
+  /**
+   * Restrained Chaoshan Xian-Shi (潮州弦诗) interactive harmonic layer routed through musBus:
+   * - Authentic 8-chapter modal mapping (轻三六 / 重三六 / 活五, fixing legacy Ch5/6/7 order)
+   * - Dual-course detuned yangqin shimmer in Living Realm & Huo-Wu weeping vibrato silk harmonic in Spirit Realm
+   * - Automatically softens & spaces out when a mastered BGM bed is actively playing on bgmDecks
+   */
+  private playFolkMotif(chapter: number, spiritMix: number, duck = 1.0, bgmActive = false): void {
+    if (this.volMute || this.volMus <= 0.001 || this.paused) return;
+    if (!this.ctx || !this.musBus || this.ctx.state !== "running") return;
     const now = this.ctx.currentTime;
+    const bedAtten = bgmActive ? 0.38 : 1.0;
 
-    // Chapter-tailored Chinese pentatonic palettes (Yu / Shang / Gong modes in warm nocturnal register)
+    // Canonical 8-chapter Chaoshan modal palettes (matched to BGM root & mode so ornaments blend in-key!)
     const scales: Record<number, number[]> = {
-      1: [220.0, 261.63, 293.66, 329.63, 392.0, 440.0], // A minor pentatonic (temple courtyard)
-      2: [196.0, 220.0, 261.63, 293.66, 329.63, 392.0], // G pentatonic (street rain & sedan)
-      3: [220.0, 246.94, 293.66, 329.63, 392.0, 440.0], // Ancestral hall solemn mode
-      4: [196.0, 233.08, 261.63, 293.66, 349.23, 392.0], // Bridge dusk suspense
-      5: [185.0, 220.0, 246.94, 293.66, 329.63, 369.99], // 63 years ago sepia flashback
-      6: [174.61, 196.0, 220.0, 261.63, 293.66, 349.23], // Deep midnight vigil
-      7: [220.0, 261.63, 293.66, 349.23, 392.0, 440.0], // Dual-spirit tense confrontation
-      8: [261.63, 293.66, 329.63, 392.0, 440.0, 523.25], // Procession resolve toward dawn
+      1: [196.0, 220.0, 246.94, 293.66, 329.63, 392.0], // Ch1 Temple Forecourt: G 轻三六
+      2: [164.81, 185.0, 222.0, 246.94, 290.0, 329.63], // Ch2 Old Street: E 重三六
+      3: [146.83, 164.81, 197.6, 220.0, 259.0, 293.66], // Ch3 Ancestral Hall: D 重三六
+      4: [174.61, 196.0, 235.2, 261.63, 299.5, 349.23], // Ch4 Stone Bridge: F 活五调 (heavy-6 ~299.5Hz)
+      5: [174.61, 196.0, 220.0, 261.63, 293.66, 349.23], // Ch5 Night Vigil: F 慢三六
+      6: [196.0, 220.0, 263.8, 293.66, 346.5, 392.0], // Ch6 Dual-Spirit Lamp Defense: G 重三六
+      7: [146.83, 164.81, 197.8, 220.0, 251.8, 293.66], // Ch7 63Y Storm Bridge: D 活五悲调 (heavy-6 ~251.8Hz)
+      8: [261.63, 293.66, 349.23, 392.0, 440.0, 523.25], // Ch8 West Alley Dawn: F 轻三六归正
     };
     const scale = scales[chapter] ?? scales[1];
-    const pattern = [0, 2, 4, 3, 1, 5, 2, 0];
+    const pattern = [0, 3, 4, 2, 1, 5, 3, 0];
     const idx = pattern[this.folkStep % pattern.length];
     this.folkStep = (this.folkStep + 1) % 32;
     const baseFreq = scale[idx] ?? 261.63;
     const inSpirit = spiritMix > 0.55;
+    const isHuowuNote = (chapter === 4 || chapter === 7) && idx === 4;
 
     if (inSpirit) {
-      // Crystalline ethereal celadon harmonic (slow bloom, octave shimmer)
+      // Ethereal Spirit-Realm silk harmonic with subtle Huo-Wu weeping vibrato on modal 6th
       const freq = baseFreq * 2.0;
       const osc = this.ctx.createOscillator();
       const overtone = this.ctx.createOscillator();
       const gain = this.ctx.createGain();
       osc.type = "sine";
-      overtone.type = "sine";
+      overtone.type = "triangle";
       osc.frequency.setValueAtTime(freq, now);
       overtone.frequency.setValueAtTime(freq * 1.5, now);
-      const peak = 0.022 * duck;
+      if (isHuowuNote) {
+        const lfo = this.ctx.createOscillator();
+        const lfoGain = this.ctx.createGain();
+        lfo.frequency.setValueAtTime(4.8, now);
+        lfoGain.gain.setValueAtTime(freq * 0.011, now);
+        lfo.connect(lfoGain);
+        lfoGain.connect(osc.frequency);
+        lfo.start(now + 0.18);
+        lfo.stop(now + 2.45);
+      }
+      const peak = 0.021 * duck * bedAtten;
       gain.gain.setValueAtTime(0.0001, now);
-      gain.gain.linearRampToValueAtTime(peak, now + 0.28);
-      gain.gain.exponentialRampToValueAtTime(0.0001, now + 2.35);
+      gain.gain.linearRampToValueAtTime(peak, now + 0.32);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 2.4);
       const overGain = this.ctx.createGain();
-      overGain.gain.value = 0.28;
+      overGain.gain.value = 0.22;
       osc.connect(gain);
       overtone.connect(overGain);
       overGain.connect(gain);
-      gain.connect(this.ambBus);
+      gain.connect(this.musBus);
       osc.start(now);
       overtone.start(now);
-      osc.stop(now + 2.45);
-      overtone.stop(now + 2.45);
+      osc.stop(now + 2.5);
+      overtone.stop(now + 2.5);
       return;
     }
 
-    // Living Realm: warm sparse guzheng-like string pluck with muted woody resonance
-    const osc = this.ctx.createOscillator();
-    const body = this.ctx.createOscillator();
+    // Living Realm: dual-course detuned Chaoshan yangqin bamboo-mallet pluck
+    const c1 = this.ctx.createOscillator();
+    const c2 = this.ctx.createOscillator();
     const filter = this.ctx.createBiquadFilter();
     const gain = this.ctx.createGain();
-    osc.type = "triangle";
-    body.type = "sine";
-    osc.frequency.setValueAtTime(baseFreq, now);
-    body.frequency.setValueAtTime(baseFreq * 2.0, now);
+    c1.type = "triangle";
+    c2.type = "sine";
+    c1.frequency.setValueAtTime(baseFreq * 0.9991, now);
+    c2.frequency.setValueAtTime(baseFreq * 1.0009, now);
     filter.type = "lowpass";
-    filter.frequency.setValueAtTime(1650, now);
-    filter.frequency.exponentialRampToValueAtTime(420, now + 1.5);
-    const peak = 0.032 * duck;
+    filter.frequency.setValueAtTime(1750, now);
+    filter.frequency.exponentialRampToValueAtTime(440, now + 1.65);
+    const peak = 0.028 * duck * bedAtten;
     gain.gain.setValueAtTime(0.0001, now);
-    gain.gain.linearRampToValueAtTime(peak, now + 0.018);
-    gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.85);
-    const bodyGain = this.ctx.createGain();
-    bodyGain.gain.value = 0.24;
-    osc.connect(filter);
-    body.connect(bodyGain);
-    bodyGain.connect(filter);
+    gain.gain.linearRampToValueAtTime(peak, now + 0.014);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.95);
+    const c2Gain = this.ctx.createGain();
+    c2Gain.gain.value = 0.65;
+    c1.connect(filter);
+    c2.connect(c2Gain);
+    c2Gain.connect(filter);
     filter.connect(gain);
-    gain.connect(this.ambBus);
-    osc.start(now);
-    body.start(now);
-    osc.stop(now + 1.92);
-    body.stop(now + 1.92);
+    gain.connect(this.musBus);
+    c1.start(now);
+    c2.start(now);
+    c1.stop(now + 2.02);
+    c2.stop(now + 2.02);
 
-    // Occasional distant soft temple bell resonance every 4th phrase
-    if (this.folkStep % 4 === 0) {
+    // Sparse distant bronze qing overtone every 6th phrase when BGM is off
+    if (!bgmActive && this.folkStep % 6 === 0) {
       const bell = this.ctx.createOscillator();
       const bGain = this.ctx.createGain();
       bell.type = "sine";
-      bell.frequency.setValueAtTime(baseFreq * 0.5, now + 0.14);
-      bGain.gain.setValueAtTime(0.0001, now + 0.14);
-      bGain.gain.linearRampToValueAtTime(0.02 * duck, now + 0.22);
+      bell.frequency.setValueAtTime(baseFreq * 2.0, now + 0.16);
+      bGain.gain.setValueAtTime(0.0001, now + 0.16);
+      bGain.gain.linearRampToValueAtTime(0.016 * duck, now + 0.24);
       bGain.gain.exponentialRampToValueAtTime(0.0001, now + 2.8);
       bell.connect(bGain);
-      bGain.connect(this.ambBus);
-      bell.start(now + 0.14);
+      bGain.connect(this.musBus);
+      bell.start(now + 0.16);
       bell.stop(now + 2.9);
     }
   }
 
-  /** Warm luminous dawn bronze-chime & breeze harmonic for Chapter 6 sunrise finale & epilogue */
-  public playDawnChime(): void {
-    if (this.volMute || this.volAmb <= 0.001 || this.paused) return;
-    if (!this.ctx || !this.ambBus || this.ctx.state !== "running") return;
+  /** Warm luminous dawn bronze-chime & breeze harmonic for Chapter 8 sunrise finale & epilogue */
+  public playDawnChime(dispel = false): void {
+    if (this.volMute || this.volMus <= 0.001 || this.paused) return;
+    if (!this.ctx || !this.musBus || this.ctx.state !== "running") return;
     const now = this.ctx.currentTime;
-    const chord = [523.25, 659.25, 783.99, 880.0, 1046.5]; // Bright warm C major pentatonic
+    const chord = dispel
+      ? [329.63, 392.0, 493.88, 598.5, 659.25] // Unresolved wistful E Huo-Wu mist
+      : [523.25, 587.33, 698.46, 783.99, 880.0]; // Warm F Qing-San-Liu dawn resolution
     const freq = chord[this.dawnStep % chord.length];
     this.dawnStep = (this.dawnStep + 1) % chord.length;
 
@@ -2349,18 +2421,152 @@ export class YexunAudio {
     osc.frequency.setValueAtTime(freq, now);
     fifth.frequency.setValueAtTime(freq * 1.5, now);
     gain.gain.setValueAtTime(0.0001, now);
-    gain.gain.linearRampToValueAtTime(0.032, now + 0.08);
+    gain.gain.linearRampToValueAtTime(dispel ? 0.018 : 0.024, now + 0.1);
     gain.gain.exponentialRampToValueAtTime(0.0001, now + 2.6);
     const fGain = this.ctx.createGain();
-    fGain.gain.value = 0.22;
+    fGain.gain.value = 0.2;
     osc.connect(gain);
     fifth.connect(fGain);
     fGain.connect(gain);
-    gain.connect(this.ambBus);
+    gain.connect(this.musBus);
     osc.start(now);
     fifth.start(now);
     osc.stop(now + 2.7);
     fifth.stop(now + 2.7);
+  }
+
+  public resolveBgmKind(info: {
+    chapter?: number;
+    phase?: string;
+    dispelBranch?: boolean;
+  }): string | null {
+    const phase = info.phase ?? "title";
+    const ch = info.chapter ?? 1;
+    if (phase === "title" || phase === "opening") return "bgm_00_title";
+    if (phase === "interlude") return "bgm_00_interlude";
+    if (phase === "epilogue") {
+      return info.dispelBranch ? "bgm_08_dispel" : "bgm_08_orthodox";
+    }
+    if (phase === "ending" && ch === 8) {
+      return info.dispelBranch ? "bgm_08_dispel" : "bgm_08_orthodox";
+    }
+    const chMap: Record<number, string> = {
+      1: "bgm_ch1_temple",
+      2: "bgm_ch2_street",
+      3: "bgm_ch3_clan",
+      4: "bgm_ch4_bridge",
+      5: "bgm_ch5_vigil",
+      6: "bgm_ch6_dual",
+      7: "bgm_ch7_storm63",
+      8: "bgm_08_orthodox",
+    };
+    return chMap[ch] ?? "bgm_ch1_temple";
+  }
+
+  public getActiveBgmKind(): string | null {
+    return this.desiredBgmKind;
+  }
+
+  public setBgmTrack(kind: string | null): void {
+    if (this.desiredBgmKind === kind) {
+      const cur = this.bgmDecks[this.activeBgmSlot];
+      if (kind && (!cur || !cur.source) && this.ctx) {
+        this.syncBgmDeck();
+      }
+      return;
+    }
+    this.desiredBgmKind = kind;
+    const prevDeck = this.bgmDecks[this.activeBgmSlot];
+    if (prevDeck) {
+      prevDeck.target = 0;
+    }
+    this.activeBgmSlot = this.activeBgmSlot === 0 ? 1 : 0;
+    if (!kind) {
+      const nextDeck = this.bgmDecks[this.activeBgmSlot];
+      if (nextDeck) nextDeck.target = 0;
+      return;
+    }
+    this.syncBgmDeck();
+  }
+
+  public stopBgm(): void {
+    this.desiredBgmKind = null;
+    for (const slot of [0, 1] as const) {
+      const d = this.bgmDecks[slot];
+      if (d) {
+        try {
+          d.source?.stop();
+          d.source?.disconnect();
+        } catch {
+          // ignore
+        }
+        d.source = null;
+        d.kind = "";
+        d.level = 0;
+        d.target = 0;
+        d.gain.gain.value = 0;
+      }
+    }
+  }
+
+  private syncBgmDeck(): void {
+    const wantKind = this.desiredBgmKind;
+    if (!wantKind) return;
+    if (typeof window === "undefined" || !this.ctx || !this.musBus) return;
+
+    const slot = this.activeBgmSlot;
+    let deck = this.bgmDecks[slot];
+    if (!deck) {
+      const gain = this.ctx.createGain();
+      gain.gain.value = 0;
+      gain.connect(this.musBus);
+      deck = {
+        kind: "",
+        source: null,
+        gain,
+        level: 0,
+        target: 1.0,
+      };
+      this.bgmDecks[slot] = deck;
+    }
+    deck.target = 1.0;
+    if (deck.kind === wantKind && deck.source) return;
+    if (deck.source) {
+      try {
+        deck.source.stop();
+        deck.source.disconnect();
+      } catch {
+        // ignore
+      }
+      deck.source = null;
+    }
+    deck.kind = wantKind;
+    deck.level = 0;
+    deck.gain.gain.value = 0;
+
+    void this.loadBuffer(wantKind).then((buf) => {
+      if (!buf || !this.ctx || this.desiredBgmKind !== wantKind || this.activeBgmSlot !== slot) return;
+      const curDeck = this.bgmDecks[slot];
+      if (!curDeck || curDeck.kind !== wantKind) return;
+      if (curDeck.source) {
+        try {
+          curDeck.source.stop();
+          curDeck.source.disconnect();
+        } catch {
+          // ignore
+        }
+      }
+      const src = this.ctx.createBufferSource();
+      src.buffer = buf;
+      src.loop = true;
+      src.connect(curDeck.gain);
+      try {
+        src.start();
+        curDeck.source = src;
+      } catch {
+        // ignore if suspended
+      }
+    });
   }
 
   public setAmbiencePair(realmKind: string, spiritKind: string): void {
@@ -2471,21 +2677,73 @@ export class YexunAudio {
       endingT?: number;
       dialogueTyping?: boolean;
       incenseUrgency?: number;
+      dispelBranch?: boolean;
     },
   ): void {
+    // Update transient SFX & dialogue ducking on musBus
+    const prevDuckActive = this.musDuckTimer > 0;
+    if (this.musDuckTimer > 0) {
+      this.musDuckTimer = Math.max(0, this.musDuckTimer - delta);
+    }
+    const wantDiagDuck = Boolean(ctxInfo?.dialogueTyping);
+    if ((prevDuckActive && this.musDuckTimer <= 0) || wantDiagDuck !== this.musDialogueDuck) {
+      this.musDialogueDuck = wantDiagDuck;
+      this.applyVolumes();
+    }
+
     // Smooth lowpass filter & resonant breath sweep between crisp Living Realm rain (14 kHz)
-    // and hushed Spirit Realm (1.35 kHz); Pause Modal applies a warm 520 Hz muffled street veil.
-    if (this.ambFilter && this.ctx && this.ctx.state === "running") {
+    // and hushed Spirit Realm (1.35 kHz); musFilter stays luminous (5.2 kHz in Spirit Realm, 950 Hz when paused).
+    if (this.ctx && this.ctx.state === "running") {
       const now = this.ctx.currentTime;
-      if (this.paused) {
-        this.ambFilter.frequency.setTargetAtTime(520, now, 0.08);
-        this.ambFilter.Q.setTargetAtTime(0.65, now, 0.08);
+      const sm = Math.max(0, Math.min(1, spiritMix));
+      if (this.ambFilter) {
+        if (this.paused) {
+          this.ambFilter.frequency.setTargetAtTime(520, now, 0.08);
+          this.ambFilter.Q.setTargetAtTime(0.65, now, 0.08);
+        } else {
+          const targetFreq = 14000 * Math.pow(1350 / 14000, sm);
+          const targetQ = 0.72 + Math.sin(sm * Math.PI) * 1.18 + sm * 0.22;
+          this.ambFilter.frequency.setTargetAtTime(targetFreq, now, 0.08);
+          this.ambFilter.Q.setTargetAtTime(targetQ, now, 0.09);
+        }
+      }
+      if (this.musFilter) {
+        const musFreq = this.paused ? 950 : 16000 * Math.pow(5200 / 16000, sm);
+        this.musFilter.frequency.setTargetAtTime(musFreq, now, 0.1);
+      }
+    }
+
+    // Sync target BGM track with 1.6s smooth crossfade across all phases (Title, Opening, Interludes, Ch1-8, Dual Endings)
+    if (ctxInfo?.phase) {
+      const wantBgm = this.resolveBgmKind(ctxInfo);
+      this.setBgmTrack(wantBgm);
+    }
+    const bgmMaxLinear = dbToLinear(BGM_DB);
+    let bgmPlaying = false;
+    for (const slot of [0, 1] as const) {
+      const deck = this.bgmDecks[slot];
+      if (!deck) continue;
+      if (deck.level !== deck.target) {
+        deck.level = moveToward(deck.level, deck.target, delta / 1.6);
+      }
+      if (deck.level <= 0.001 && deck.target === 0 && deck.source) {
+        try {
+          deck.source.stop();
+          deck.source.disconnect();
+        } catch {
+          // ignore
+        }
+        deck.source = null;
+        deck.kind = "";
+      }
+      if (deck.source && deck.level > 0.05) {
+        bgmPlaying = true;
+      }
+      const lin = deck.level <= 0.001 ? 0 : deck.level * bgmMaxLinear;
+      if (this.ctx && typeof deck.gain.gain.setTargetAtTime === "function") {
+        deck.gain.gain.setTargetAtTime(lin, this.ctx.currentTime, 0.04);
       } else {
-        const sm = Math.max(0, Math.min(1, spiritMix));
-        const targetFreq = 14000 * Math.pow(1350 / 14000, sm);
-        const targetQ = 0.72 + Math.sin(sm * Math.PI) * 1.18 + sm * 0.22;
-        this.ambFilter.frequency.setTargetAtTime(targetFreq, now, 0.08);
-        this.ambFilter.Q.setTargetAtTime(targetQ, now, 0.09);
+        deck.gain.gain.value = lin;
       }
     }
 
@@ -2513,7 +2771,7 @@ export class YexunAudio {
       this.urgencyPulseCd = Math.min(this.urgencyPulseCd, 0.42);
     }
 
-    // Restrained chapter-tailored Chaoshan folk soundscape & Chapter 8 dawn finale shimmer
+    // Restrained chapter-tailored Chaoshan folk ornament & Chapter 8 dawn finale shimmer
     if (!this.paused && ctxInfo?.phase) {
       const phase = ctxInfo.phase;
       const ch = ctxInfo.chapter ?? 1;
@@ -2522,15 +2780,15 @@ export class YexunAudio {
       if (isDawnFinale) {
         this.dawnChimeCd -= delta;
         if (this.dawnChimeCd <= 0) {
-          this.playDawnChime();
-          this.dawnChimeCd = 2.9 + Math.random() * 2.1;
+          this.playDawnChime(Boolean(ctxInfo.dispelBranch));
+          this.dawnChimeCd = (bgmPlaying ? 5.2 : 2.9) + Math.random() * 2.8;
         }
       } else if (["tutorial", "explore", "playing"].includes(phase)) {
         this.folkNoteCd -= delta;
         if (this.folkNoteCd <= 0) {
           const duck = ctxInfo.dialogueTyping ? 0.45 : 1.0;
-          this.playFolkMotif(ch, spiritMix, duck);
-          this.folkNoteCd = 4.6 + Math.random() * 4.2;
+          this.playFolkMotif(ch, spiritMix, duck, bgmPlaying);
+          this.folkNoteCd = (bgmPlaying ? 8.5 : 4.6) + Math.random() * (bgmPlaying ? 5.5 : 4.2);
         }
       }
     }

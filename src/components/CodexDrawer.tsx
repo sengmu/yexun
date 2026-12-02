@@ -1028,9 +1028,11 @@ export function CodexDrawer({
                     entry.chapter <= currentChapter ||
                     clearedSet.has(entry.chapter) ||
                     Boolean(hasSaves[entry.chapter - 1]);
+                  const bgmPlaying = playingSoundscape === entry.bgmKind;
+                  const altBgmPlaying = Boolean(entry.altBgmKind && playingSoundscape === entry.altBgmKind);
                   const realmPlaying = playingSoundscape === entry.realmKind;
                   const altPlaying = playingSoundscape === entry.altKind;
-                  const active = realmPlaying || altPlaying;
+                  const active = bgmPlaying || altBgmPlaying || realmPlaying || altPlaying;
 
                   return (
                     <div
@@ -1093,6 +1095,43 @@ export function CodexDrawer({
 
                       {unlocked && (
                         <div className="space-y-2.5 border-t border-[#c9a86a]/18 pt-3">
+                          <div className={`grid gap-2 ${entry.altBgmKind ? 'grid-cols-1 sm:grid-cols-2' : 'grid-cols-1'}`}>
+                            <button
+                              type="button"
+                              onClick={() => onToggleSoundscape?.(entry.bgmKind)}
+                              className={`flex min-h-[34px] items-center justify-center gap-1.5 border px-2.5 py-1 text-xs transition-colors cursor-pointer ${
+                                bgmPlaying
+                                  ? 'border-[#f0b775] bg-[#2e1c0e]/95 text-[#ffe3be]'
+                                  : 'border-[#d89c5e]/42 bg-[#1a130e]/90 text-[#f1dec4] hover:border-[#f0b775]/80 hover:text-[#fff4e4]'
+                              }`}
+                            >
+                              {bgmPlaying ? (
+                                <Square className="h-3 w-3 fill-current" />
+                              ) : (
+                                <Play className="h-3 w-3" />
+                              )}
+                              <span>{entry.bgmLabel}</span>
+                            </button>
+                            {entry.altBgmKind && entry.altBgmLabel && (
+                              <button
+                                type="button"
+                                onClick={() => onToggleSoundscape?.(entry.altBgmKind!)}
+                                className={`flex min-h-[34px] items-center justify-center gap-1.5 border px-2.5 py-1 text-xs transition-colors cursor-pointer ${
+                                  altBgmPlaying
+                                    ? 'border-[#e8796c] bg-[#2c1215]/95 text-[#ffc9c2]'
+                                    : 'border-[#e8796c]/36 bg-[#180d11]/90 text-[#ecc3be] hover:border-[#e8796c]/75 hover:text-white'
+                                }`}
+                              >
+                                {altBgmPlaying ? (
+                                  <Square className="h-3 w-3 fill-current" />
+                                ) : (
+                                  <Play className="h-3 w-3" />
+                                )}
+                                <span>{entry.altBgmLabel}</span>
+                              </button>
+                            )}
+                          </div>
+
                           <div className="grid grid-cols-2 gap-2">
                             <button
                               type="button"

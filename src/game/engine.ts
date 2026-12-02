@@ -1890,14 +1890,14 @@ export class YexunEngine {
     this.assets.preload(files);
 
     const chapterAudio: Record<number, string[]> = {
-      1: ['amb_realm', 'amb_spirit', 'jump', 'land', 'incense', 'sticks', 'palanquin', 'candle', 'flag', 'beam', 'crackers', 'gong'],
-      2: ['amb2_realm', 'amb2_spirit', 'jump', 'land', 'gong', 'flag', 'palanquin', 'crackers', 'sign', 'lantern'],
-      3: ['amb3_realm', 'amb3_spirit', 'amb3_store', 'jump', 'land', 'bell', 'flag', 'crackers', 'incense'],
-      4: ['amb4_realm', 'amb4_spirit', 'jump', 'land', 'bridgerope', 'bridgebell', 'sedanrope', 'papercargo', 'riverlamp', 'boat', 'shrine', 'gong'],
-      5: ['amb5_realm', 'amb5_spirit', 'jump', 'land', 'everlamp', 'oilpot', 'palanquin', 'gong', 'porridge', 'kueh'],
-      6: ['amb5_realm', 'amb5_spirit', 'jump', 'land', 'everlamp', 'oilpot', 'palanquin', 'gong', 'drum', 'porridge', 'kueh', 'bang', 'horse'],
-      7: ['amb4_realm', 'amb4_spirit', 'jump', 'land', 'bridgerope', 'bridgebell', 'sedanrope', 'riverlamp', 'boat', 'shrine', 'gong', 'drum', 'bell'],
-      8: ['amb6_alley', 'amb6_dawn', 'jump', 'land', 'templebell', 'deepgong', 'doorring_rust', 'doorring_clear', 'gong', 'drum', 'bell'],
+      1: ['bgm_00_title', 'bgm_ch1_temple', 'amb_realm', 'amb_spirit', 'jump', 'land', 'incense', 'sticks', 'palanquin', 'candle', 'flag', 'beam', 'crackers', 'gong'],
+      2: ['bgm_00_interlude', 'bgm_ch2_street', 'amb2_realm', 'amb2_spirit', 'jump', 'land', 'gong', 'flag', 'palanquin', 'crackers', 'sign', 'lantern'],
+      3: ['bgm_ch3_clan', 'amb3_realm', 'amb3_spirit', 'amb3_store', 'jump', 'land', 'bell', 'flag', 'crackers', 'incense'],
+      4: ['bgm_ch4_bridge', 'amb4_realm', 'amb4_spirit', 'jump', 'land', 'bridgerope', 'bridgebell', 'sedanrope', 'papercargo', 'riverlamp', 'boat', 'shrine', 'gong'],
+      5: ['bgm_ch5_vigil', 'amb5_realm', 'amb5_spirit', 'jump', 'land', 'everlamp', 'oilpot', 'palanquin', 'gong', 'porridge', 'kueh'],
+      6: ['bgm_00_interlude', 'bgm_ch6_dual', 'amb5_realm', 'amb5_spirit', 'jump', 'land', 'everlamp', 'oilpot', 'palanquin', 'gong', 'drum', 'porridge', 'kueh', 'bang', 'horse'],
+      7: ['bgm_00_interlude', 'bgm_ch7_storm63', 'amb4_realm', 'amb4_spirit', 'jump', 'land', 'bridgerope', 'bridgebell', 'sedanrope', 'riverlamp', 'boat', 'shrine', 'gong', 'drum', 'bell'],
+      8: ['bgm_08_orthodox', 'bgm_08_dispel', 'amb6_alley', 'amb6_dawn', 'jump', 'land', 'templebell', 'deepgong', 'doorring_rust', 'doorring_clear', 'gong', 'drum', 'bell'],
     };
     this.audio.preloadSounds(chapterAudio[ch] ?? ['jump', 'land']);
 
@@ -4282,6 +4282,7 @@ export class YexunEngine {
     writeLS(
       SETTINGS_KEY,
       JSON.stringify({
+        mus: this.audio.volMus,
         amb: this.audio.volAmb,
         fx: this.audio.volFx,
         mute: this.audio.volMute,
@@ -4302,6 +4303,7 @@ export class YexunEngine {
 
   public loadSettings(): void {
     const parsed = parseJSON<{
+      mus?: number;
       amb?: number;
       fx?: number;
       mute?: boolean;
@@ -4318,6 +4320,7 @@ export class YexunEngine {
       highContrastSpirit?: boolean;
     }>(readLS(SETTINGS_KEY));
     if (parsed && typeof parsed === 'object') {
+      this.audio.volMus = clamp(Number(parsed.mus ?? this.audio.volMus), 0, 1);
       this.audio.volAmb = clamp(Number(parsed.amb ?? this.audio.volAmb), 0, 1);
       this.audio.volFx = clamp(Number(parsed.fx ?? this.audio.volFx), 0, 1);
       this.audio.volMute = Boolean(parsed.mute ?? false);
@@ -21554,7 +21557,17 @@ export class YexunEngine {
 
   public tick(delta: number): void {
     const dt = Math.min(delta, 0.1);
-    if (this.paused || this.uiPaused) return;
+    if (this.paused || this.uiPaused) {
+      this.audio.tick(dt, this.spiritMix, 0.0, {
+        chapter: this.chapter,
+        phase: this.phase,
+        endingT: this.endingT,
+        dialogueTyping: false,
+        incenseUrgency: 0.0,
+        dispelBranch: this.branch6,
+      });
+      return;
+    }
 
     if (this.pendingEnvCueDelay >= 0.0) {
       if (this.phase !== 'playing') {
@@ -22878,6 +22891,7 @@ export class YexunEngine {
       endingT: this.endingT,
       dialogueTyping: this.isDialogueTyping(),
       incenseUrgency: this.incenseUrgency,
+      dispelBranch: this.branch6,
     });
 
     if (this.rekindleT >= 0.0) {

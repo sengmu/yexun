@@ -131,6 +131,10 @@ export interface SoundscapeEntry {
   chapter: number;
   title: string;
   scene: string;
+  bgmLabel: string;
+  bgmKind: string;
+  altBgmLabel?: string;
+  altBgmKind?: string;
   realmLabel: string;
   realmKind: string;
   altLabel: string;
@@ -144,11 +148,15 @@ export const SOUNDSCAPE_CATALOG: SoundscapeEntry[] = [
     chapter: 1,
     title: '一炷香前 · 宫埕夜雨',
     scene: '老爷宫埕 · 营老爷启行前',
+    bgmLabel: '潮乐 · 一炷香前（轻三六）',
+    bgmKind: 'bgm_ch1_temple',
+    altBgmLabel: '潮乐 · 溪尾夜引（标题引子）',
+    altBgmKind: 'bgm_00_title',
     realmLabel: '阳间夜雨',
     realmKind: 'amb_realm',
     altLabel: '灵域凝止',
     altKind: 'amb_spirit',
-    note: '潮汕营老爷启轿前必先燃香鸣锣、放鞭炮开道。雨滴敲打竹棚油布，衬出大锣与神轿铃铛的庄重回响。',
+    note: '潮汕营老爷启轿前必先燃香鸣锣、放鞭炮开道。配乐以轻三六调椰胡与双竹槌扬琴留白起引，衬出雨夜大锣与神轿铃铛的庄重回响。',
     samples: [
       { label: '潮州大锣', fxKind: 'gong' },
       { label: '神轿启摇', fxKind: 'palanquin' },
@@ -159,11 +167,15 @@ export const SOUNDSCAPE_CATALOG: SoundscapeEntry[] = [
     chapter: 2,
     title: '多出的那顶轿 · 旧街更鼓',
     scene: '溪尾旧街 · 茶铺与灯架沿线',
+    bgmLabel: '潮乐 · 暗街旧影（重三六）',
+    bgmKind: 'bgm_ch2_street',
+    altBgmLabel: '潮乐 · 水墨暗涌（过场曲）',
+    altBgmKind: 'bgm_00_interlude',
     realmLabel: '旧街喧夜',
     realmKind: 'amb2_realm',
     altLabel: '灵域街寂',
     altKind: 'amb2_spirit',
-    note: '潮汕营老爷入街之夜，铺户门前皆备石榴花榕叶净水候驾，大锣鼓以唢呐领调、竹梆击节。入灵后街巷喧声骤远，唯余花水微漾与石板浅洼的踏水冷响。',
+    note: '潮汕营老爷入街之夜，铺户门前皆备石榴花榕叶净水候驾。配乐转入重三六调，二弦与扬琴隔雾试探，映衬石板浅洼的无形草鞋冷响。',
     samples: [
       { label: '打更竹梆', fxKind: 'bang' },
       { label: '巡街唢呐', fxKind: 'suona' },
@@ -174,11 +186,13 @@ export const SOUNDSCAPE_CATALOG: SoundscapeEntry[] = [
     chapter: 3,
     title: '名册上少了一个 · 祠堂与库房',
     scene: '祠堂正厅与后殿老库房',
+    bgmLabel: '潮乐 · 樟箱除名（重三六）',
+    bgmKind: 'bgm_ch3_clan',
     realmLabel: '后殿暗库',
     realmKind: 'amb3_store',
     altLabel: '祠堂灵界',
     altKind: 'amb3_spirit',
-    note: '老库房内灰尘木梁与纸扎竹篾相触作响，一记堂鼓与纸马铃声，牵出六十三年前被整页撕去的西巷户籍与断路镇煞旧局。',
+    note: '老库房内低音椰胡与极疏木鱼沉郁叩问，牵出六十三年前被整页撕去的西巷户籍与断路镇煞旧局。',
     samples: [
       { label: '纸扎马铃', fxKind: 'horse' },
       { label: '祠堂大鼓', fxKind: 'drum' },
@@ -189,11 +203,13 @@ export const SOUNDSCAPE_CATALOG: SoundscapeEntry[] = [
     chapter: 4,
     title: '轿里人借嘴说话 · 青莲河夜',
     scene: '溪尾老石桥与青莲河埠头',
+    bgmLabel: '潮乐 · 石桥借口（活五调）',
+    bgmKind: 'bgm_ch4_bridge',
     realmLabel: '溪夜水声',
     realmKind: 'amb4_realm',
     altLabel: '灵域水静',
     altKind: 'amb4_spirit',
-    note: '元宵溪夜放水灯、摇乌篷船过石桥。桥头铜铃与溪水拍岸相和，响器既能驱邪，亦可替亡魂应答。',
+    note: '潮乐最具辨识度的「活五调」重按微升揉弦，如泣如诉道出陈阿灶困守雨夜六十三年的救人苦心。',
     samples: [
       { label: '摇橹船桨', fxKind: 'boat' },
       { label: '桥头铜铃', fxKind: 'bridgebell' },
@@ -204,11 +220,13 @@ export const SOUNDSCAPE_CATALOG: SoundscapeEntry[] = [
     chapter: 5,
     title: '老爷宫守夜 · 长明续命灯',
     scene: '老爷宫正殿与后厢廊下',
+    bgmLabel: '潮乐 · 长明守更（慢三六）',
+    bgmKind: 'bgm_ch5_vigil',
     realmLabel: '守宫夜风',
     realmKind: 'amb5_realm',
     altLabel: '灵域香烟',
     altKind: 'amb5_spirit',
-    note: '三更守宫，长明灯油微爆、古庙铜钟余韵与深沉苏锣交织。直到此时才知：这盏灯与这炷香，吊着后厢里尚未断气的生魂。',
+    note: '三更守宫，温润慢板椰胡与古庙铜钟余韵交织——这盏灯与这炷香，吊着后厢里尚未断气的生魂，也映出父女隔世凝望。',
     samples: [
       { label: '长明油灯', fxKind: 'everlamp' },
       { label: '古庙铜钟', fxKind: 'templebell' },
@@ -219,11 +237,13 @@ export const SOUNDSCAPE_CATALOG: SoundscapeEntry[] = [
     chapter: 6,
     title: '双魂守灯 · 青朱合鸣',
     scene: '王爷宫东西两廊 · 破局之夜',
+    bgmLabel: '潮乐 · 青朱守灯（重三六合鸣）',
+    bgmKind: 'bgm_ch6_dual',
     realmLabel: '大殿暗潮',
     realmKind: 'amb5_realm',
     altLabel: '双魂灵网',
     altKind: 'amb5_spirit',
-    note: '青灵守东殿油灯，纸灵守西廊马轿。一青一朱双魂按节合鸣，更梆、潮鼓与开道锣响彻大殿，截住持剪潜入断魂灭煞的疯魔暗手。',
+    note: '青灵守东殿油灯，纸灵守西廊马轿。扬琴双音与二弦椰胡东西呼应，截住持剪潜入断魂灭煞的疯魔暗手。',
     samples: [
       { label: '更梆定场', fxKind: 'bang' },
       { label: '纸马嘶铃', fxKind: 'horse' },
@@ -234,11 +254,13 @@ export const SOUNDSCAPE_CATALOG: SoundscapeEntry[] = [
     chapter: 7,
     title: '六十三年前 · 雨桥未响锣',
     scene: '旧年石桥 · 双魂跨溪合鸣',
+    bgmLabel: '潮乐 · 甲子雨桥（活五悲调）',
+    bgmKind: 'bgm_ch7_storm63',
     realmLabel: '旧年暴雨',
     realmKind: 'amb4_realm',
     altLabel: '死前循环',
     altKind: 'amb4_spirit',
-    note: '长明灯油倾洒将尽，生魂随纸轿坠入陈阿灶六十三年前的暴雨循环。青朱双魂跨溪借重举灯摇铃、合击西巷重锣，敲响穿越甲子的救命铜音。',
+    note: '长明灯油倾洒将尽，苍凉活五悲调伴双魂跨溪借重举灯摇铃、合击西巷重锣，敲响穿越甲子的救命铜音。',
     samples: [
       { label: '旧桥铜铃', fxKind: 'bridgebell' },
       { label: '西巷重锣', fxKind: 'gong' },
@@ -249,11 +271,15 @@ export const SOUNDSCAPE_CATALOG: SoundscapeEntry[] = [
     chapter: 8,
     title: '把路走完 · 西巷破晓',
     scene: '西巷残墙至天明回宫路',
+    bgmLabel: '潮乐 · 西巷破晓（正史轻三六）',
+    bgmKind: 'bgm_08_orthodox',
+    altBgmLabel: '潮乐 · 化烟未归（驱散活五调）',
+    altBgmKind: 'bgm_08_dispel',
     realmLabel: '西巷雾夜',
     realmKind: 'amb6_alley',
     altLabel: '破晓晨光',
     altKind: 'amb6_dawn',
-    note: '六叔公脱褂亲扛前杠，锈迹铜环叩响西巷旧门，三记复籍锣落定后暗巷红灯次第亮起，溪尾村迎来正月十六的第一缕潮州晨声。',
+    note: '正史收束归于温润轻三六调迎接正月十六天光；若走驱散支线，配乐则停在未完满解决的活五余音中化烟散尽。',
     samples: [
       { label: '清脆铜环', fxKind: 'doorring_clear' },
       { label: '三记报到', fxKind: 'report_full' },

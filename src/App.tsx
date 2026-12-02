@@ -2604,6 +2604,7 @@ export default function App() {
       {engine && (
         <PauseSettingsModal
           open={engine.paused && !drawerOpen}
+          volMus={engine.audio.volMus}
           volAmb={engine.audio.volAmb}
           volFx={engine.audio.volFx}
           volMute={engine.audio.volMute}
@@ -2628,6 +2629,12 @@ export default function App() {
           onOpenArchive={() => {
             engine.setPaused(false);
             openDrawer('archive');
+          }}
+          onMusChange={(val) => {
+            engine.audio.volMus = val;
+            engine.audio.applyVolumes();
+            engine.saveSettings();
+            setUiTick((t) => (t + 1) % 100000);
           }}
           onAmbChange={(val) => {
             engine.audio.volAmb = val;

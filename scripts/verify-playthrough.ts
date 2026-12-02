@@ -450,6 +450,8 @@ function verifyAssets(): void {
 
   const audioRefs = new Set<string>();
   for (const s of SOUNDSCAPE_CATALOG) {
+    audioRefs.add(s.bgmKind);
+    if (s.altBgmKind) audioRefs.add(s.altBgmKind);
     audioRefs.add(s.realmKind);
     audioRefs.add(s.altKind);
     for (const sample of s.samples) audioRefs.add(sample.fxKind);
@@ -484,6 +486,22 @@ function verifyAssets(): void {
 }
 
 function verifyOpeningAutoPlay(eng: YexunEngine): void {
+  // Verify BGM track resolution across all phases/chapters & volMus persistence
+  eng.audio.volMus = 0.62;
+  eng.saveSettings();
+  eng.audio.volMus = 0.2;
+  eng.loadSettings();
+  assert(Math.abs(eng.audio.volMus - 0.62) < 0.001, `volMus settings persistence failed: got ${eng.audio.volMus}`);
+  eng.audio.volMus = 0.75;
+  eng.saveSettings();
+  assert(eng.audio.resolveBgmKind({ phase: 'title', chapter: 1 }) === 'bgm_00_title', 'Title BGM mismatch');
+  assert(eng.audio.resolveBgmKind({ phase: 'interlude', chapter: 2 }) === 'bgm_00_interlude', 'Interlude BGM mismatch');
+  assert(eng.audio.resolveBgmKind({ phase: 'playing', chapter: 4 }) === 'bgm_ch4_bridge', 'Ch4 BGM mismatch');
+  assert(eng.audio.resolveBgmKind({ phase: 'playing', chapter: 6 }) === 'bgm_ch6_dual', 'Ch6 BGM mismatch');
+  assert(eng.audio.resolveBgmKind({ phase: 'playing', chapter: 7 }) === 'bgm_ch7_storm63', 'Ch7 BGM mismatch');
+  assert(eng.audio.resolveBgmKind({ phase: 'epilogue', chapter: 8, dispelBranch: false }) === 'bgm_08_orthodox', 'Orthodox epilogue BGM mismatch');
+  assert(eng.audio.resolveBgmKind({ phase: 'epilogue', chapter: 8, dispelBranch: true }) === 'bgm_08_dispel', 'Dispel epilogue BGM mismatch');
+
   eng.setAutoPlayStory(true);
   eng.setAutoPlayPace('fast');
   eng.startOpening();
