@@ -1890,14 +1890,14 @@ export class YexunEngine {
     this.assets.preload(files);
 
     const chapterAudio: Record<number, string[]> = {
-      1: ['bgm_00_title', 'bgm_ch1_temple', 'vo_open_1', 'vo_open_2', 'vo_open_3', 'vo_open_4', 'vo_open_5', 'vo_bark_adi', 'vo_bark_ayong', 'vo_bark_miaozhu', 'vo_bark_xiaoying', 'amb_realm', 'amb_spirit', 'jump', 'land', 'incense', 'sticks', 'palanquin', 'candle', 'flag', 'beam', 'crackers', 'gong'],
-      2: ['bgm_00_interlude', 'bgm_ch2_street', 'vo_interlude_1', 'vo_bark_lianshen', 'vo_bark_xiaoying', 'amb2_realm', 'amb2_spirit', 'jump', 'land', 'gong', 'flag', 'palanquin', 'crackers', 'sign', 'lantern'],
-      3: ['bgm_ch3_clan', 'vo_bark_shuisheng', 'vo_bark_keeper', 'vo_bark_liushu', 'amb3_realm', 'amb3_spirit', 'amb3_store', 'jump', 'land', 'bell', 'flag', 'crackers', 'incense'],
-      4: ['bgm_ch4_bridge', 'vo_bark_ayong', 'vo_bark_liushu', 'amb4_realm', 'amb4_spirit', 'jump', 'land', 'bridgerope', 'bridgebell', 'sedanrope', 'papercargo', 'riverlamp', 'boat', 'shrine', 'gong'],
-      5: ['bgm_ch5_vigil', 'vo_bark_miaozhu', 'vo_bark_adi', 'vo_bark_lianshen', 'vo_bark_liushu', 'amb5_realm', 'amb5_spirit', 'jump', 'land', 'everlamp', 'oilpot', 'palanquin', 'gong', 'porridge', 'kueh'],
-      6: ['bgm_00_interlude', 'bgm_ch6_dual', 'vo_interlude_2', 'vo_bark_keeper', 'amb5_realm', 'amb5_spirit', 'jump', 'land', 'everlamp', 'oilpot', 'palanquin', 'gong', 'drum', 'porridge', 'kueh', 'bang', 'horse'],
-      7: ['bgm_00_interlude', 'bgm_ch7_storm63', 'vo_interlude_3', 'vo_bark_liushu', 'amb4_realm', 'amb4_spirit', 'jump', 'land', 'bridgerope', 'bridgebell', 'sedanrope', 'riverlamp', 'boat', 'shrine', 'gong', 'drum', 'bell'],
-      8: ['bgm_08_orthodox', 'bgm_08_dispel', 'vo_bark_liushu', 'vo_bark_lianshen', 'vo_bark_adi', 'amb6_alley', 'amb6_dawn', 'jump', 'land', 'templebell', 'deepgong', 'doorring_rust', 'doorring_clear', 'gong', 'drum', 'bell'],
+      1: ['bgm_00_title', 'bgm_ch1_temple', 'vo_open_1', 'vo_open_2', 'vo_open_3', 'vo_open_4', 'vo_open_5', 'vo_ch1_adi_wet', 'vo_ch1_ayong_pole', 'vo_ch1_miaozhu_fire', 'vo_ch1_xiaoying_pa', 'amb_realm', 'amb_spirit', 'jump', 'land', 'incense', 'sticks', 'palanquin', 'candle', 'flag', 'beam', 'crackers', 'gong'],
+      2: ['bgm_00_interlude', 'bgm_ch2_street', 'vo_interlude_1', 'vo_interlude_1_liushu', 'vo_ch2_xishu_ripple', 'vo_ch2_acheng_eaves', 'vo_ch2_acheng_steady', 'vo_ch2_lianshen_vat', 'vo_ch2_xishu_rope', 'amb2_realm', 'amb2_spirit', 'jump', 'land', 'gong', 'flag', 'palanquin', 'crackers', 'sign', 'lantern'],
+      3: ['bgm_ch3_clan', 'vo_ch3_shuisheng_lie', 'amb3_realm', 'amb3_spirit', 'amb3_store', 'jump', 'land', 'bell', 'flag', 'crackers', 'incense'],
+      4: ['bgm_ch4_bridge', 'vo_ch4_azao_truth', 'amb4_realm', 'amb4_spirit', 'jump', 'land', 'bridgerope', 'bridgebell', 'sedanrope', 'papercargo', 'riverlamp', 'boat', 'shrine', 'gong'],
+      5: ['bgm_ch5_vigil', 'vo_ch5_acheng_twist', 'amb5_realm', 'amb5_spirit', 'jump', 'land', 'everlamp', 'oilpot', 'palanquin', 'gong', 'porridge', 'kueh'],
+      6: ['bgm_00_interlude', 'bgm_ch6_dual', 'vo_interlude_2', 'vo_interlude_2_keeper', 'vo_interlude_2_azao', 'vo_ch6_keeper_horse', 'vo_ch6_keeper_fig', 'vo_ch6_keeper_burn', 'amb5_realm', 'amb5_spirit', 'jump', 'land', 'everlamp', 'oilpot', 'palanquin', 'gong', 'drum', 'porridge', 'kueh', 'bang', 'horse'],
+      7: ['bgm_00_interlude', 'bgm_ch7_storm63', 'vo_interlude_3', 'vo_interlude_3_azao', 'vo_ch7_liushu_bell', 'vo_ch7_liushu_bridge', 'amb4_realm', 'amb4_spirit', 'jump', 'land', 'bridgerope', 'bridgebell', 'sedanrope', 'riverlamp', 'boat', 'shrine', 'gong', 'drum', 'bell'],
+      8: ['bgm_08_orthodox', 'bgm_08_dispel', 'vo_ch8_mobius_sign', 'amb6_alley', 'amb6_dawn', 'jump', 'land', 'templebell', 'deepgong', 'doorring_rust', 'doorring_clear', 'gong', 'drum', 'bell'],
     };
     this.audio.preloadSounds(chapterAudio[ch] ?? ['jump', 'land']);
 
@@ -4094,7 +4094,7 @@ export class YexunEngine {
 
     if (firstUpdate) {
       this.fateTimelineStampT.ch1_u1 = 0.0;
-      this.triggerWitnessCutIn('adi', '阿弟', '「逢冲则避」……这签背面怎么湿漉漉的？', 'startled', adiPos.x);
+      this.triggerWitnessCutIn('adi', '阿弟', '「逢冲则避」……这签背面怎么湿漉漉的？', 'startled', adiPos.x, 'vo_ch1_adi_wet');
       this.pushStageBark('adi', '「逢冲则避」……签背竟是湿的！', 'startled', 2.4);
       this.triggerStageBeat(adiPos.x, adiPos.y - 38, 'truth', {
         letterbox: true,
@@ -4772,8 +4772,20 @@ export class YexunEngine {
   }
 
   private playInterludePanelCue(id: InterludeId, panelIdx: number): void {
-    if (panelIdx === 0) {
-      this.audio.tryPlayOptionalVoiceCue(`vo_interlude_${id}`, 0, -1.8, false);
+    const interludeVoiceMap: Record<string, string> = {
+      '1:0': 'vo_interlude_1',
+      '1:2': 'vo_interlude_1_liushu',
+      '2:0': 'vo_interlude_2',
+      '2:1': 'vo_interlude_2_keeper',
+      '2:3': 'vo_interlude_2_azao',
+      '3:0': 'vo_interlude_3',
+      '3:2': 'vo_interlude_3_azao',
+    };
+    const voiceKey = interludeVoiceMap[`${id}:${panelIdx}`];
+    if (voiceKey) {
+      this.audio.tryPlayOptionalVoiceCue(voiceKey, 0, -1.8, false);
+    } else {
+      this.audio.stopVoiceCue();
     }
     if (id === 1) {
       if (panelIdx === 0) {
@@ -4939,7 +4951,7 @@ export class YexunEngine {
     this.cardIdx -= 1;
     this.storyBeat = 0;
     this.cardT = 0.0;
-    this.audio.playPageTurn(-1);
+    this.playOpeningPanelCue(this.cardIdx);
     this.notify();
   }
 
@@ -4957,6 +4969,7 @@ export class YexunEngine {
 
   public startGame(preserveRunStats = false): void {
     this.audio.unlock();
+    this.audio.stopVoiceCue();
     this.clearTimers();
     this.clearSave();
     this.chapter = 1;
@@ -5084,7 +5097,7 @@ export class YexunEngine {
       this.interludePanel -= 1;
       this.storyBeat = 0;
       this.interludeT = 0.0;
-      this.audio.playPageTurn(-1);
+      this.playInterludePanelCue(this.interludeId, this.interludePanel);
       this.notify();
     }
   }
@@ -5095,12 +5108,13 @@ export class YexunEngine {
     this.interludePanel = clamp(idx, 0, def.panels.length - 1);
     this.storyBeat = 0;
     this.interludeT = 0.0;
-    this.audio.playPageTurn();
+    this.playInterludePanelCue(this.interludeId, this.interludePanel);
     this.notify();
   }
 
   public skipInterlude(): void {
     if (!this.interludeId) return;
+    this.audio.stopVoiceCue();
     const target = INTERLUDES[this.interludeId].nextChapter;
     this.interludeId = null;
     this.interludePanel = 0;
@@ -6347,7 +6361,7 @@ export class YexunEngine {
             }
             if (firstUpdate) {
               this.fateTimelineStampT.ch1_u2 = 0.0;
-              this.triggerWitnessCutIn('ayong', '阿勇', '阿弟！轿杠沉，快过来扶一把！', 'relieved', this.npos('palanquin').x);
+              this.triggerWitnessCutIn('ayong', '阿勇', '阿弟！轿杠沉，快过来扶一把！', 'relieved', this.npos('palanquin').x, 'vo_ch1_ayong_pole');
               this.pushStageBark('ayong', '阿弟，快过来扶轿！', 'callout', 2.2);
               this.pushStageBark('xiaoying', '宫里怎又响一铃？', 'startled', 2.1);
               this.triggerStageBeat(this.npos('palanquin').x, this.npos('palanquin').y, 'truth', {
@@ -6400,7 +6414,7 @@ export class YexunEngine {
             this.ch1MiaozhuActWait = 0.0;
           }
           if (firstLight) {
-            this.triggerWitnessCutIn('miaozhu', '庙祝公', '金纸烧着了！快把鞭炮挪开！', 'urgent', this.npos('candle').x);
+            this.triggerWitnessCutIn('miaozhu', '庙祝公', '金纸烧着了！快把鞭炮挪开！', 'urgent', this.npos('candle').x, 'vo_ch1_miaozhu_fire');
             this.pushStageBark('miaozhu', '唉哟，金纸着火了！', 'startled', 1.8);
             this.triggerStageBeat(this.npos('candle').x, this.npos('candle').y, 'warm', {
               flash: 'warm',
@@ -6579,7 +6593,7 @@ export class YexunEngine {
           this.playNodeFx('loudspeaker');
           this.flags.cleared = true;
           if (firstClear) {
-            this.triggerWitnessCutIn('xiaoying', '小英', '戏台口播起「收埕」了！先缓一缓起轿！', 'relieved', this.npos('loudspeaker').x);
+            this.triggerWitnessCutIn('xiaoying', '小英', '戏台口播起「收埕」了！先缓一缓起轿！', 'relieved', this.npos('loudspeaker').x, 'vo_ch1_xiaoying_pa');
             this.pushStageBark('xiaoying', '收埕广播响了！先缓起轿！', 'callout', 2.3);
             this.pushStageBark('miaozhu', '咦，怎播起我的收埕录音了？', 'startled', 2.2);
             this.triggerStageBeat(this.npos('loudspeaker').x, this.npos('loudspeaker').y, 'truth', {
@@ -7448,6 +7462,7 @@ export class YexunEngine {
       '邪门了！浅水洼里一串急水纹蹿进轿底，死封的纸轿帘自己松开乱颤了！',
       'startled',
       this.npos('minisedan').x,
+      'vo_ch2_xishu_ripple',
     );
     this.pushStageBark('xishu', '咦？！浅水洼水纹一收，死封的纸轿帘自己松开了！', 'startled', 2.3);
     this.triggerStageBeat(this.npos(this.current).x, this.npos(this.current).y, 'truth', {
@@ -7633,7 +7648,7 @@ export class YexunEngine {
         '护檐分神',
         { duration: 1.65, focusNodeId: westHide },
       );
-      this.triggerWitnessCutIn('acheng', '阿澄', '茶铺悬绳在风里吱呀欲断，它听见动静扑去檐下护人了！', 'startled', this.npos(this.current).x);
+      this.triggerWitnessCutIn('acheng', '阿澄', '茶铺悬绳在风里吱呀欲断，它听见动静扑去檐下护人了！', 'startled', this.npos(this.current).x, 'vo_ch2_acheng_eaves');
       this.say(
         '阿澄',
         this.flags.lianshen_safe
@@ -7664,7 +7679,7 @@ export class YexunEngine {
       '震音唤魂',
       { duration: 1.65, focusNodeId: nextEast },
     );
-    this.triggerWitnessCutIn('acheng', '阿澄', '西边危檐已稳！再唤它一记就能引回旧纸小轿了！', 'urgent', this.npos(this.current).x);
+    this.triggerWitnessCutIn('acheng', '阿澄', '西边危檐已稳！再唤它一记就能引回旧纸小轿了！', 'urgent', this.npos(this.current).x, 'vo_ch2_acheng_steady');
     this.triggerStageBeat(this.npos(this.current).x, this.npos(this.current).y, 'crimson', {
       flash: 'warm',
       duration: 1.15,
@@ -7807,6 +7822,7 @@ export class YexunEngine {
             '哎哟！候大老爷过门的石榴花净水怎泼了，可别让脏檐水污了神水！',
             'startled',
             this.npos('vat').x,
+            'vo_ch2_lianshen_vat',
           );
           this.pushStageBark('lianshen', '哎哟，敬老爷的花水缸盖滑掉了！快护住净水！', 'startled', 2.3);
           this.pushStageBark('xishu', '奇了…浅水洼自己起水纹，这顶干纸轿帘却封死了？', 'idle', 2.6);
@@ -7937,6 +7953,7 @@ export class YexunEngine {
             '天爷！死封的纸轿帘自己掀开了——里头怎抱着桥头断绳和老辈轿班号布？！',
             'startled',
             this.npos('minisedan').x,
+            'vo_ch2_xishu_rope',
           );
           this.pushStageBark('xishu', '天爷！纸轿里头抱着快刀断绳，还有旧轿班号布！', 'startled', 2.3);
           this.triggerStageBeat(this.npos('minisedan').x, this.npos('minisedan').y, 'truth', {
@@ -8415,7 +8432,7 @@ export class YexunEngine {
       if (this.flags.remains_seen && this.flags.account_found && this.flags.memory_seen && this.flags.torn_seen) {
         this.guideNodeId = 'flag';
       }
-      this.triggerWitnessCutIn('shuisheng', '水生', '没有！库房的灯一整晚没亮过！', 'startled', this.npos('teatable').x);
+      this.triggerWitnessCutIn('shuisheng', '水生', '没有！库房的灯一整晚没亮过！', 'startled', this.npos('teatable').x, 'vo_ch3_shuisheng_lie');
       this.pushStageBark('ayong', '问都没问灯，他慌什么？', 'callout', 2.3);
       this.triggerStageBeat(this.npos('teatable').x, this.npos('teatable').y, 'truth', {
         radius: 230,
@@ -9532,6 +9549,7 @@ export class YexunEngine {
     }
     this.pushStageBark('dengjiang', '原来宫埕急铃和老街压鼓……全是他在救人！', 'startled', 2.4);
     this.pushStageBark('miaozhu', '六十三年前欠他的那一声锣啊……', 'startled', 2.4);
+    this.audio.tryPlayOptionalVoiceCue('vo_ch4_azao_truth', 0, -1.6, false);
     this.say(
       '陈阿灶',
       '「那年……他们没响锣。今晚我的急铃、敲鼓，都不是挡路——是救人！」三轮回话终成整句，河埠众人听得满场失声。',
@@ -9896,6 +9914,7 @@ export class YexunEngine {
           this.seg5Begin(2, false);
           this.guideNodeId = 'gong';
           this.pushStageBark('xiaoying', '灯芯立稳了！陈大夫说过，灯暖魂就归！', 'callout', 2.8);
+          this.audio.tryPlayOptionalVoiceCue('vo_ch5_acheng_twist', 0, -1.8, false);
           this.say(
             '阿澄',
             '灯旁寒气一退，小英忙上前添足新油、拨起灯芯——火苗轰然立稳！庙祝公对着推开一线的后厢木门长舒一口气：「卫生所陈大夫傍晚摸过脉，阿澄浑身没外伤、脉象也稳，只是坠棚受惊走魂唤不醒，山洪封死出镇公路才留在后厢借六十三年长明灯吊魂……」我如遭雷击，透过门缝骤然看见竹榻上胸口微弱起伏的人竟是我自己！原来我撞散记忆一直自认已死——这一路阿弟咬牙顶上我的轿位、死死把竹签捂在心口，根本不是替亡兄尽孝，而是在照替身还愿老例，一步步替我扛轿招魂！更梆响起，第二炷香点亮。',
@@ -10456,7 +10475,7 @@ export class YexunEngine {
                 duration: 2.2,
               });
             }
-            this.triggerWitnessCutIn('keeper', '管事叔', '谁在后殿廊下牵纸马？！', 'startled', this.npos('horse').x);
+            this.triggerWitnessCutIn('keeper', '管事叔', '谁在后殿廊下牵纸马？！', 'startled', this.npos('horse').x, 'vo_ch6_keeper_horse');
             this.pushStageBark('keeper', '后廊怎么有铃声？！', 'startled', 2.4);
             this.say(
               '陈阿灶',
@@ -10489,7 +10508,7 @@ export class YexunEngine {
                 duration: 2.2,
               });
             }
-            this.triggerWitnessCutIn('keeper', '管事叔', '这、这纸人怎么突然窜到柱子边指着我的剪刀？！', 'startled', this.npos('paperfig').x);
+            this.triggerWitnessCutIn('keeper', '管事叔', '这、这纸人怎么突然窜到柱子边指着我的剪刀？！', 'startled', this.npos('paperfig').x, 'vo_ch6_keeper_fig');
             this.pushStageBark('keeper', '纸人怎么移过来了？！', 'startled', 2.4);
             this.say(
               '陈阿灶',
@@ -10591,7 +10610,7 @@ export class YexunEngine {
               this.d7PointLeft = 0.0;
               this.syncCh6DualDynamicGraph();
               this.guideNodeId = 'gengbang';
-              this.triggerWitnessCutIn('keeper', '管事叔', '哎哟！烫——我的剪刀！', 'startled', this.npos(this.current).x);
+              this.triggerWitnessCutIn('keeper', '管事叔', '哎哟！烫——我的剪刀！', 'startled', this.npos(this.current).x, 'vo_ch6_keeper_burn');
               this.triggerStageBeat(this.npos(this.current).x, this.npos(this.current).y, 'truth', {
                 letterbox: true,
                 liangxiang: true,
@@ -10869,7 +10888,7 @@ export class YexunEngine {
               reducedMotion: this.reducedMotion,
             });
           }
-          this.triggerWitnessCutIn('liushu', '年轻六叔公', '谁在桥那头摇纸轿铃？这雨这么大……', 'startled', this.npos('minisedan').x);
+          this.triggerWitnessCutIn('liushu', '年轻六叔公', '谁在桥那头摇纸轿铃？这雨这么大……', 'startled', this.npos('minisedan').x, 'vo_ch7_liushu_bell');
           this.pushStageBark('liushu', '桥头谁在摇铃？', 'startled', 2.2);
           this.say(
             '陈阿灶',
@@ -10945,7 +10964,7 @@ export class YexunEngine {
               duration: 2.2,
             });
           }
-          this.triggerWitnessCutIn('liushu', '年轻六叔公', '桥塌了！无人举灯摇铃拉住我……是大老爷显灵啊！', 'relieved', this.npos('bridgebell').x);
+          this.triggerWitnessCutIn('liushu', '年轻六叔公', '桥塌了！无人举灯摇铃拉住我……是大老爷显灵啊！', 'relieved', this.npos('bridgebell').x, 'vo_ch7_liushu_bridge');
           this.pushStageBark('miaozhu', '大老爷显灵了！老爷显灵保佑主村啊！', 'callout', 2.8);
           this.triggerStageBeat(this.npos('bridgebell').x, this.npos('bridgebell').y, 'truth', {
             letterbox: true,
@@ -11952,6 +11971,7 @@ export class YexunEngine {
       this.triggerCameraFocus(sp.x, sp.y, 0.028, 1.35);
     }
     this.audio.playClueChime();
+    this.audio.tryPlayOptionalVoiceCue('vo_ch8_mobius_sign', 0, -1.8, false);
     this.pushStageBark('adi', '这支签……怎么又湿了？', 'startled', 2.4);
     this.say(
       '阿澄 · 莫比乌斯湿签',
@@ -12200,6 +12220,7 @@ export class YexunEngine {
     line: string,
     mood: 'startled' | 'relieved' | 'urgent',
     focusWorldX?: number,
+    voiceCue?: string,
   ): void {
     const fx = focusWorldX ?? (this.nodes[this.current] ? this.npos(this.current).x : 640 + this.camX);
     const screenX = fx - this.camX;
@@ -12207,8 +12228,8 @@ export class YexunEngine {
     const side: 'left' | 'right' = screenX >= 640 ? 'left' : 'right';
     const cutPan = side === 'left' ? -0.36 : 0.36;
     this.audio.playWitnessCutInSting(mood, cutPan);
-    if (['adi', 'ayong', 'miaozhu', 'xiaoying', 'lianshen', 'shuisheng', 'keeper', 'liushu'].includes(cid)) {
-      this.audio.tryPlayOptionalVoiceCue(`vo_bark_${cid}`, cutPan, -2.5, true);
+    if (voiceCue) {
+      this.audio.tryPlayOptionalVoiceCue(voiceCue, cutPan, -2.0, true);
     }
     this.witnessCutIn = {
       cid,

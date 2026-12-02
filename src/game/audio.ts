@@ -810,8 +810,42 @@ export class YexunAudio {
     });
   }
 
+  /** Smoothly stops any active optional voice cue (e.g. when skipping an opening or interlude panel). */
+  public stopVoiceCue(): void {
+    if (!this.voiceCueSource) return;
+    const src = this.voiceCueSource;
+    const g = this.voiceCueGain;
+    this.voiceCueSource = null;
+    this.voiceCueGain = null;
+    if (g && this.ctx) {
+      const now = this.ctx.currentTime;
+      try {
+        g.gain.setTargetAtTime(0.0001, now, 0.025);
+        window.setTimeout(() => {
+          try {
+            src.stop();
+            src.disconnect();
+            g.disconnect();
+          } catch {
+            // ignore
+          }
+        }, 90);
+        return;
+      } catch {
+        // fallback below
+      }
+    }
+    try {
+      src.stop();
+      src.disconnect();
+      g?.disconnect();
+    } catch {
+      // ignore
+    }
+  }
+
   /**
-   * Wuhe (《乌合之众》)-inspired atmospheric voiceover / short Chaoshan character bark player.
+   * Wuhe (《乌合之众》)-inspired scene-specific emotional voiceover & witness cut-in player.
    * Gracefully skips if the optional `/audio/vo_*.mp3` asset has not been generated yet,
    * stops any prior voice cue cleanly on panel skip, and gently ducks BGM while speaking.
    */
@@ -819,28 +853,18 @@ export class YexunAudio {
     cueKind: string,
     stereoPan = 0,
     db = -2.0,
-    isBark = false,
+    isCutIn = false,
   ): void {
     if (!this.dialogueVoiceEnabled || this.volMute || this.volFx <= 0.001 || this.paused) return;
     if (typeof window === "undefined") return;
     if (this.missingOptionalCues.has(cueKind)) return;
     const nowMs = typeof performance !== "undefined" ? performance.now() : Date.now();
-    if (isBark && nowMs - this.lastVoiceBarkMs < 4200) return;
+    if (isCutIn && nowMs - this.lastVoiceBarkMs < 750) return;
     const ctx = this.ensureContext();
     if (!ctx || !this.fxBus) return;
-    if (isBark) this.lastVoiceBarkMs = nowMs;
+    if (isCutIn) this.lastVoiceBarkMs = nowMs;
 
-    if (this.voiceCueSource) {
-      try {
-        this.voiceCueSource.stop();
-        this.voiceCueSource.disconnect();
-        this.voiceCueGain?.disconnect();
-      } catch {
-        // ignore
-      }
-      this.voiceCueSource = null;
-      this.voiceCueGain = null;
-    }
+    this.stopVoiceCue();
 
     void this.loadBuffer(cueKind).then((buf) => {
       if (!buf) {
@@ -848,7 +872,7 @@ export class YexunAudio {
         return;
       }
       if (!this.ctx || !this.fxBus || this.paused || this.volMute) return;
-      this.musDuckTimer = Math.max(this.musDuckTimer, Math.min(3.8, buf.duration * 0.92));
+      this.musDuckTimer = Math.max(this.musDuckTimer, Math.min(4.8, buf.duration * 0.92));
       this.applyVolumes();
       const src = this.ctx.createBufferSource();
       src.buffer = buf;
