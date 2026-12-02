@@ -1,0 +1,6 @@
+{
+  "name": "夜巡 · Yexun",
+  "description": "潮汕民俗双域附身解谜游戏《夜巡》全八章网页版——正月十五溪尾村营老爷之夜，一缕亡魂在灵域与现实之间附身物件、回溯一炷香前、改写命运。",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

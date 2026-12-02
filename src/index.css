@@ -1,0 +1,1709 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "LXGWWenKai";
+  src: url("/fonts/LXGWWenKai-Subset.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
+  background-color: #040811;
+  font-family: "LXGWWenKai", "Kaiti SC", "STKaiti", "PingFang SC", "Microsoft YaHei", serif;
+  overflow: hidden;
+  overscroll-behavior: none;
+  touch-action: manipulation;
+}
+
+.yexun-stage-container {
+  container-type: size;
+  container-name: yexun-stage;
+}
+
+@keyframes yexunTitleReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes yexunEmberBreath {
+  0%,
+  100% {
+    opacity: 0.72;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.18);
+  }
+}
+
+@keyframes yexunCtaEntrance {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale(0.982);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes yexunCtaFloat {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -3.5px, 0);
+  }
+}
+
+@keyframes yexunCtaAuraBreath {
+  0%,
+  100% {
+    opacity: 0.28;
+    transform: scale(0.97);
+  }
+  50% {
+    opacity: 0.62;
+    transform: scale(1.03);
+  }
+}
+
+@keyframes yexunShimmerSweep {
+  0% {
+    opacity: 0;
+    transform: translate3d(-155%, 0, 0) skewX(-22deg);
+  }
+  18% {
+    opacity: 1;
+  }
+  82% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(265%, 0, 0) skewX(-22deg);
+  }
+}
+
+@keyframes yexunScrollShimmer {
+  0% {
+    opacity: 0;
+    transform: translate3d(-135%, 0, 0) skewX(-20deg);
+  }
+  25% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(230%, 0, 0) skewX(-20deg);
+  }
+}
+
+@keyframes yexunModalReveal {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0) scale(0.986);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes yexunPanelFade {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 5px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes yexunToastIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(16px, 0, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes yexunLoadingSheen {
+  0% {
+    transform: translate3d(-130%, 0, 0) skewX(-20deg);
+  }
+  100% {
+    transform: translate3d(320%, 0, 0) skewX(-20deg);
+  }
+}
+
+@keyframes yexunQingshenGlyph {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0) scale(0.92);
+    filter: blur(4px);
+  }
+  58% {
+    opacity: 1;
+    transform: translate3d(0, -1px, 0) scale(1.02);
+    filter: blur(0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    filter: blur(0);
+  }
+}
+
+@keyframes yexunQingshenGlow {
+  0%,
+  100% {
+    opacity: 0.32;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 0.68;
+    transform: scale(1.06);
+  }
+}
+
+@keyframes yexunQingshenLineDraw {
+  0% {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+  100% {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+
+@keyframes yexunQingshenSubReveal {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.yexun-reveal {
+  animation: yexunTitleReveal 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.yexun-ember {
+  animation: yexunEmberBreath 2.8s ease-in-out infinite;
+}
+
+.yexun-modal-reveal {
+  animation: yexunModalReveal 300ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.yexun-panel-fade {
+  animation: yexunPanelFade 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.yexun-toast-in {
+  animation: yexunToastIn 320ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.yexun-loading-sheen {
+  animation: yexunLoadingSheen 1.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.yexun-qingshen-glyph {
+  animation: yexunQingshenGlyph 560ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  will-change: transform, opacity, filter;
+}
+
+.yexun-qingshen-glow {
+  animation: yexunQingshenGlow 2.8s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.yexun-qingshen-line {
+  animation: yexunQingshenLineDraw 520ms cubic-bezier(0.22, 1, 0.36, 1) 140ms both;
+  will-change: transform, opacity;
+}
+
+.yexun-qingshen-sub {
+  animation: yexunQingshenSubReveal 460ms cubic-bezier(0.16, 1, 0.3, 1) 240ms both;
+  will-change: transform, opacity;
+}
+
+@keyframes yexunScrollPartLeft {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  8% {
+    transform: translate3d(-1.8%, 0, 0);
+  }
+  100% {
+    transform: translate3d(-106%, 0, 0);
+  }
+}
+
+@keyframes yexunScrollPartRight {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  8% {
+    transform: translate3d(1.8%, 0, 0);
+  }
+  100% {
+    transform: translate3d(106%, 0, 0);
+  }
+}
+
+@keyframes yexunScrollSeamGlow {
+  0% {
+    opacity: 0.28;
+    transform: translateX(-50%) scaleY(0.86);
+  }
+  26% {
+    opacity: 0.92;
+    transform: translateX(-50%) scaleY(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(-50%) scaleY(1.04);
+  }
+}
+
+.yexun-scroll-part-left {
+  animation: yexunScrollPartLeft 760ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  will-change: transform;
+}
+
+.yexun-scroll-part-right {
+  animation: yexunScrollPartRight 760ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  will-change: transform;
+}
+
+.yexun-scroll-seam-glow {
+  animation: yexunScrollSeamGlow 560ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: transform, opacity;
+}
+
+@keyframes yexunStoryboardPan {
+  0% {
+    transform: scale(1.06) translate3d(-1.2%, -0.4%, 0);
+  }
+  100% {
+    transform: scale(1.11) translate3d(1.2%, 0.4%, 0);
+  }
+}
+
+@keyframes yexunStoryboardCut {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0) scale(0.992);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.yexun-sb-kenburns {
+  animation: yexunStoryboardPan 10s ease-out both;
+  will-change: transform;
+}
+
+.yexun-sb-cut {
+  animation: yexunStoryboardCut 360ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  will-change: transform, opacity;
+}
+
+@keyframes yexunScrollDrift {
+  0% {
+    opacity: 0.2;
+    transform: scale(1.12) translate3d(2%, 0, 0);
+  }
+  12% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1.07) translate3d(-1.8%, 0, 0);
+  }
+}
+
+@keyframes yexunScrollUnveil {
+  0% {
+    opacity: 0.68;
+    transform: scaleX(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+}
+
+@keyframes yexunCutinSlice {
+  0% {
+    opacity: 0;
+    transform: translate3d(26px, 0, 0) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes yexunCutinZoom {
+  0% {
+    transform: scale(1.62);
+  }
+  100% {
+    transform: scale(1.78);
+  }
+}
+
+@keyframes yexunStoryJolt {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  18% {
+    transform: translate3d(-6px, 4px, 0);
+  }
+  38% {
+    transform: translate3d(5px, -3px, 0);
+  }
+  62% {
+    transform: translate3d(-3px, 2px, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes yexunSoundRipple {
+  0% {
+    opacity: 0.85;
+    transform: translate(-50%, -50%) scale(0.28);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(3.4);
+  }
+}
+
+@keyframes yexunEmberBloom {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.4);
+  }
+  32% {
+    opacity: 0.95;
+  }
+  100% {
+    opacity: 0.25;
+    transform: translate(-50%, -50%) scale(2.6);
+  }
+}
+
+@keyframes yexunHotspotPulse {
+  0% {
+    opacity: 0.78;
+    transform: scale(0.84);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.95);
+  }
+}
+
+.yexun-scroll-drift {
+  animation: yexunScrollDrift 13s cubic-bezier(0.16, 0.84, 0.44, 1) both;
+  will-change: transform, opacity;
+}
+
+.yexun-scroll-unveil {
+  opacity: 0;
+  pointer-events: none;
+  transform-origin: left center;
+  animation: yexunScrollUnveil 540ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  will-change: transform, opacity;
+}
+
+@keyframes yexunInterludeRain {
+  0% {
+    opacity: 0;
+    transform: rotate(-14deg) translate3d(0, -18vh, 0);
+  }
+  18% {
+    opacity: 0.42;
+  }
+  82% {
+    opacity: 0.32;
+  }
+  100% {
+    opacity: 0;
+    transform: rotate(-14deg) translate3d(0, 112vh, 0);
+  }
+}
+
+@keyframes yexunLanternHalo {
+  0%,
+  100% {
+    opacity: 0.34;
+    transform: translate(-50%, -50%) scale(0.92);
+  }
+  50% {
+    opacity: 0.68;
+    transform: translate(-50%, -50%) scale(1.12);
+  }
+}
+
+@keyframes yexunSpiritMote {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0) scale(0.75);
+  }
+  30% {
+    opacity: 0.78;
+  }
+  75% {
+    opacity: 0.55;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(-14px, -64px, 0) scale(1.15);
+  }
+}
+
+@keyframes yexunPuddleStepWave {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scaleX(0.32) scaleY(0.14);
+  }
+  16% {
+    opacity: 0.88;
+  }
+  74% {
+    opacity: 0.28;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scaleX(1.85) scaleY(0.72);
+  }
+}
+
+@keyframes yexunPuddleSoleGlint {
+  0%,
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) rotate(-24deg) scaleX(0.85) scaleY(0.38);
+  }
+  14% {
+    opacity: 0.72;
+    transform: translate(-50%, -50%) rotate(-24deg) scaleX(1) scaleY(0.44);
+  }
+  52% {
+    opacity: 0.16;
+    transform: translate(-50%, -50%) rotate(-24deg) scaleX(1.06) scaleY(0.46);
+  }
+}
+
+.yexun-interlude-rain {
+  animation: yexunInterludeRain 1.65s linear infinite;
+  will-change: transform, opacity;
+}
+
+.yexun-lantern-halo {
+  animation: yexunLanternHalo 3.1s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.yexun-spirit-mote {
+  animation: yexunSpiritMote 4.6s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.yexun-puddle-step-wave {
+  animation: yexunPuddleStepWave 2.4s cubic-bezier(0.16, 0.84, 0.44, 1) infinite;
+  will-change: transform, opacity;
+}
+
+.yexun-puddle-sole-glint {
+  animation: yexunPuddleSoleGlint 2.4s ease-out infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes yexunAshStreak {
+  0% {
+    opacity: 0;
+    transform: translate3d(18px, 34px, 0) rotate(-28deg) scale(0.7);
+  }
+  25% {
+    opacity: 0.85;
+  }
+  78% {
+    opacity: 0.52;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(-56px, -96px, 0) rotate(-28deg) scale(1.22);
+  }
+}
+
+@keyframes yexunShearsGlint {
+  0%,
+  72%,
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) rotate(-34deg) scaleX(0.3);
+  }
+  82% {
+    opacity: 0.92;
+    transform: translate(-50%, -50%) rotate(-34deg) scaleX(1.15);
+  }
+  90% {
+    opacity: 0.36;
+    transform: translate(-50%, -50%) rotate(-34deg) scaleX(1.35);
+  }
+}
+
+@keyframes yexunLampDwindle {
+  0%,
+  100% {
+    opacity: 0.56;
+    transform: translate(-50%, -50%) skewX(-16deg) scaleX(1.08) scaleY(0.76);
+  }
+  42% {
+    opacity: 0.24;
+    transform: translate(-54%, -48%) skewX(-28deg) scaleX(1.24) scaleY(0.52);
+  }
+  68% {
+    opacity: 0.68;
+    transform: translate(-48%, -50%) skewX(-10deg) scaleX(0.96) scaleY(0.84);
+  }
+}
+
+.yexun-ash-streak {
+  animation: yexunAshStreak 3.4s cubic-bezier(0.16, 0.84, 0.44, 1) infinite;
+  will-change: transform, opacity;
+}
+
+.yexun-shears-glint {
+  animation: yexunShearsGlint 2.9s ease-out infinite;
+  will-change: transform, opacity;
+}
+
+.yexun-lamp-dwindle {
+  animation: yexunLampDwindle 2.2s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+/* Bespoke Water-Ink Storyboard Animation Keyframes (Interludes 1–3) */
+@keyframes yexunInterludePanIdle {
+  0% {
+    transform: translate3d(1.1%, 0.4%, 0) scale(1.015);
+  }
+  100% {
+    transform: translate3d(-1.1%, -0.4%, 0) scale(1);
+  }
+}
+
+@keyframes yexunInkBrushWipe {
+  0% {
+    opacity: 0.9;
+    transform: scaleX(1.04) translate3d(0, 0, 0);
+  }
+  100% {
+    opacity: 0;
+    transform: scaleX(0) translate3d(-6%, 0, 0);
+  }
+}
+
+@keyframes yexunInkMistDrift {
+  0%,
+  100% {
+    opacity: 0.36;
+    transform: translate3d(-2.5%, 0, 0) scaleX(1.02);
+  }
+  50% {
+    opacity: 0.56;
+    transform: translate3d(2.5%, -1.5%, 0) scaleX(1.06);
+  }
+}
+
+@keyframes yexunInkRibbonFlow {
+  0% {
+    stroke-dashoffset: 380;
+    opacity: 0.58;
+  }
+  50% {
+    opacity: 0.92;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0.58;
+  }
+}
+
+@keyframes yexunInkBackflowFast {
+  0% {
+    stroke-dashoffset: 560;
+    opacity: 0.68;
+  }
+  50% {
+    opacity: 0.98;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0.68;
+  }
+}
+
+@keyframes yexunInkResonanceRing {
+  0% {
+    opacity: 0;
+    transform: scale(0.72) rotate(-8deg);
+  }
+  28% {
+    opacity: 0.78;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.42) rotate(14deg);
+  }
+}
+
+@keyframes yexunInkWaterShimmer {
+  0%,
+  100% {
+    opacity: 0.18;
+    transform: scaleX(0.92) scaleY(0.88);
+  }
+  50% {
+    opacity: 0.42;
+    transform: scaleX(1.12) scaleY(1.08);
+  }
+}
+
+@keyframes yexunInkCoreBreath {
+  0%,
+  100% {
+    opacity: 0.52;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.14);
+  }
+}
+
+@keyframes yexunInkFlameDance {
+  0%,
+  100% {
+    opacity: 0.86;
+    transform: skewX(-3deg) scaleY(0.96) scaleX(1.02);
+  }
+  35% {
+    opacity: 0.98;
+    transform: skewX(4deg) scaleY(1.06) scaleX(0.96);
+  }
+  70% {
+    opacity: 0.9;
+    transform: skewX(-2deg) scaleY(1.03) scaleX(1.01);
+  }
+}
+
+@keyframes yexunInkCrisisFlame {
+  0%,
+  100% {
+    opacity: 0.82;
+    transform: skewX(-12deg) scaleX(1.04) scaleY(0.84);
+  }
+  38% {
+    opacity: 0.42;
+    transform: skewX(-24deg) scaleX(1.22) scaleY(0.56);
+  }
+  68% {
+    opacity: 0.94;
+    transform: skewX(-6deg) scaleX(0.96) scaleY(0.94);
+  }
+}
+
+@keyframes yexunInkWaveSurge {
+  0%,
+  100% {
+    opacity: 0.34;
+    transform: translate3d(-16px, 4px, 0) scaleY(0.94);
+  }
+  50% {
+    opacity: 0.62;
+    transform: translate3d(14px, -7px, 0) scaleY(1.08);
+  }
+}
+
+@keyframes yexunInkArcDraw {
+  0% {
+    opacity: 0;
+    stroke-dashoffset: 420;
+  }
+  25% {
+    opacity: 0.95;
+  }
+  100% {
+    opacity: 0.78;
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes yexunInkShadowCreep {
+  0%,
+  100% {
+    opacity: 0.42;
+    transform: scaleX(0.94);
+  }
+  50% {
+    opacity: 0.66;
+    transform: scaleX(1.08);
+  }
+}
+
+@keyframes yexunInkDrip {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) scaleY(0.8);
+  }
+  20% {
+    opacity: 0.82;
+  }
+  85% {
+    opacity: 0.55;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(0, 92px, 0) scaleY(1.3);
+  }
+}
+
+@keyframes yexunShearsBladeSweep {
+  0%,
+  68%,
+  100% {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  78% {
+    opacity: 0.95;
+    transform: scale(1.04);
+  }
+  88% {
+    opacity: 0.38;
+    transform: scale(1.08);
+  }
+}
+
+@keyframes yexunInkDraftSweep {
+  0% {
+    opacity: 0;
+    transform: translate3d(140px, 0, 0) scaleX(0.75);
+  }
+  28% {
+    opacity: 0.75;
+  }
+  76% {
+    opacity: 0.42;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(-520px, 6px, 0) scaleX(1.18);
+  }
+}
+
+.yexun-interlude-pan-idle {
+  animation: yexunInterludePanIdle 11s cubic-bezier(0.22, 0.8, 0.36, 1) both;
+  will-change: transform;
+}
+
+.yexun-ink-brush-wipe {
+  transform-origin: left center;
+  animation: yexunInkBrushWipe 560ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: transform, opacity;
+}
+
+.yexun-ink-mist-drift {
+  animation: yexunInkMistDrift 8.5s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.yexun-ink-ribbon-flow {
+  animation: yexunInkRibbonFlow 4.4s linear infinite;
+}
+
+.yexun-ink-ribbon-slow {
+  animation: yexunInkMistDrift 7.2s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.yexun-ink-backflow-fast {
+  animation: yexunInkBackflowFast 3.1s linear infinite;
+}
+
+.yexun-ink-resonance-ring {
+  animation: yexunInkResonanceRing 3.1s cubic-bezier(0.16, 0.84, 0.44, 1) infinite;
+  will-change: transform, opacity;
+}
+
+.yexun-ink-water-shimmer {
+  animation: yexunInkWaterShimmer 3.2s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.yexun-ink-core-breath {
+  animation: yexunInkCoreBreath 2.9s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.yexun-ink-flame-dance {
+  animation: yexunInkFlameDance 2.4s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.yexun-ink-crisis-flame {
+  animation: yexunInkCrisisFlame 1.85s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.yexun-ink-wave-surge {
+  animation: yexunInkWaveSurge 2.8s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.yexun-ink-arc-draw {
+  stroke-dasharray: 420;
+  animation: yexunInkArcDraw 1.1s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.yexun-ink-shadow-creep {
+  animation: yexunInkShadowCreep 4.2s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.yexun-ink-drip {
+  animation: yexunInkDrip 2.7s cubic-bezier(0.32, 0, 0.67, 0) infinite;
+  will-change: transform, opacity;
+}
+
+.yexun-shears-blade-sweep {
+  animation: yexunShearsBladeSweep 2.6s ease-out infinite;
+  will-change: transform, opacity;
+}
+
+.yexun-ink-draft-sweep {
+  animation: yexunInkDraftSweep 2.2s linear infinite;
+  will-change: transform, opacity;
+}
+
+.yexun-cutin-slice {
+  animation: yexunCutinSlice 520ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  will-change: transform, opacity;
+}
+
+.yexun-cutin-zoom {
+  animation: yexunCutinZoom 7.5s ease-out both;
+  will-change: transform;
+}
+
+.yexun-story-jolt {
+  animation: yexunStoryJolt 280ms cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+  will-change: transform;
+}
+
+.yexun-sound-ripple {
+  animation: yexunSoundRipple 1.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: transform, opacity;
+}
+
+.yexun-ember-bloom {
+  animation: yexunEmberBloom 1.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: transform, opacity;
+}
+
+.yexun-hotspot-pulse {
+  animation: yexunHotspotPulse 2.1s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes yexunClueCutin {
+  0% {
+    opacity: 0;
+    transform: translate3d(28px, 0, 0) scale(0.95);
+  }
+  12% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  84% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(12px, -4px, 0) scale(0.98);
+  }
+}
+
+.yexun-clue-cutin {
+  animation: yexunClueCutin 2.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: transform, opacity;
+}
+
+@keyframes yexunColophonUnfurl {
+  0% {
+    opacity: 0;
+    transform: scaleX(0.86) scaleY(0.985);
+  }
+  100% {
+    opacity: 1;
+    transform: scaleX(1) scaleY(1);
+  }
+}
+
+.yexun-colophon-unfurl {
+  transform-origin: center center;
+  animation: yexunColophonUnfurl 520ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  will-change: transform, opacity;
+}
+
+@keyframes yexunInkShake {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  25% {
+    transform: translate3d(-4px, 0, 0);
+  }
+  65% {
+    transform: translate3d(3px, 0, 0);
+  }
+}
+
+.yexun-ink-shake {
+  animation: yexunInkShake 240ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  will-change: transform;
+}
+
+@keyframes yexunAutoPlayFill {
+  0% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+.yexun-autoplay-bar {
+  transform-origin: left center;
+  animation-name: yexunAutoPlayFill;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+  will-change: transform;
+}
+
+.yexun-cta-float-shell {
+  animation:
+    yexunCtaEntrance 820ms cubic-bezier(0.16, 1, 0.3, 1) 340ms both,
+    yexunCtaFloat 4.2s ease-in-out 1160ms infinite;
+  will-change: transform, opacity;
+}
+
+.yexun-cta-float-shell:hover,
+.yexun-cta-float-shell:focus-within {
+  animation-play-state: running, paused;
+}
+
+.yexun-cta-aura {
+  animation: yexunCtaAuraBreath 4.2s ease-in-out 1160ms infinite;
+}
+
+.yexun-cta:hover .yexun-cta-shimmer,
+.yexun-cta:focus-visible .yexun-cta-shimmer {
+  animation: yexunShimmerSweep 880ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.yexun-cta:hover .yexun-cta-shimmer-trail,
+.yexun-cta:focus-visible .yexun-cta-shimmer-trail {
+  animation: yexunShimmerSweep 960ms cubic-bezier(0.16, 1, 0.3, 1) 80ms forwards;
+}
+
+.yexun-scroll-card:hover .yexun-scroll-shimmer {
+  animation: yexunScrollShimmer 780ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Bespoke dark Xuan-paper & antique-gold scrollbar */
+.yexun-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.yexun-scroll::-webkit-scrollbar-track {
+  background: rgba(6, 11, 20, 0.65);
+}
+
+.yexun-scroll::-webkit-scrollbar-thumb {
+  background: rgba(201, 168, 106, 0.36);
+  border: 1px solid rgba(201, 168, 106, 0.22);
+}
+
+.yexun-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(224, 193, 130, 0.62);
+}
+
+/* Bespoke antique-gold range slider for PauseSettingsModal */
+.yexun-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 3px;
+  background: linear-gradient(90deg, rgba(201, 168, 106, 0.42), rgba(122, 232, 221, 0.28));
+  outline: none;
+}
+
+.yexun-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 13px;
+  height: 13px;
+  background: linear-gradient(135deg, #fce2aa, #c99d55);
+  border: 1px solid #fff2d4;
+  transform: rotate(45deg);
+  box-shadow: 0 0 10px rgba(232, 191, 114, 0.45);
+  cursor: pointer;
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 150ms ease;
+}
+
+.yexun-slider::-webkit-slider-thumb:hover {
+  transform: rotate(45deg) scale(1.16);
+  box-shadow: 0 0 14px rgba(247, 214, 146, 0.72);
+}
+
+.yexun-slider::-moz-range-thumb {
+  width: 13px;
+  height: 13px;
+  border-radius: 0;
+  background: linear-gradient(135deg, #fce2aa, #c99d55);
+  border: 1px solid #fff2d4;
+  transform: rotate(45deg);
+  box-shadow: 0 0 10px rgba(232, 191, 114, 0.45);
+  cursor: pointer;
+}
+
+.yexun-slider:focus-visible::-webkit-slider-thumb {
+  box-shadow: 0 0 0 2px #090f1a, 0 0 0 4px #7ae8dd;
+}
+
+/* Tactile Xuan-paper micro-fiber grain & top antique-gold specular rim */
+@layer components {
+  .yexun-xuan-surface {
+    position: relative;
+  }
+
+  .yexun-xuan-surface::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.055;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+    background-size: 180px 180px;
+  }
+
+  .yexun-xuan-surface::after {
+    content: "";
+    position: absolute;
+    left: 10%;
+    right: 10%;
+    top: 0;
+    height: 1px;
+    pointer-events: none;
+    z-index: 2;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(247, 219, 158, 0.56) 35%,
+      rgba(255, 244, 214, 0.78) 50%,
+      rgba(247, 219, 158, 0.56) 65%,
+      transparent
+    );
+  }
+
+  /* Vertical aged rosewood grain overlay for heavy antique scroll rollers */
+  .yexun-antique-wood-grain {
+    background-image:
+      repeating-linear-gradient(
+        90deg,
+        rgba(8, 4, 2, 0.24) 0px,
+        rgba(8, 4, 2, 0.24) 1px,
+        transparent 1px,
+        transparent 4px,
+        rgba(232, 186, 120, 0.06) 4px,
+        rgba(232, 186, 120, 0.06) 5px,
+        transparent 5px,
+        transparent 9px
+      ),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='240' viewBox='0 0 96 240'%3E%3Cfilter id='w'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.24 0.016' numOctaves='3' seed='7' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='96' height='240' filter='url(%23w)' opacity='0.68'/%3E%3C/svg%3E");
+    background-size: auto, 96px 240px;
+    mix-blend-mode: soft-light;
+  }
+
+  /* Traditional Ming/Qing Huiwen geometric silk brocade border weave */
+  .yexun-brocade-pattern {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cg fill='none' stroke='%23d8b472' stroke-width='0.85' stroke-opacity='0.34'%3E%3Cpath d='M2 2h20v20H2z'/%3E%3Cpath d='M6 6h12v12H6z'/%3E%3Cpath d='M12 2v4M12 18v4M2 12h4M18 12h4'/%3E%3Cpath d='M9 9h6v6H9z' stroke-opacity='0.22'/%3E%3C/g%3E%3C/svg%3E");
+    background-size: 20px 20px;
+  }
+
+  /* Subtle dark silk-damask diamond-lattice watermark across aged scroll wings */
+  .yexun-damask-field {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cg fill='none' stroke='%23cfa866' stroke-width='0.7' stroke-opacity='0.22'%3E%3Cpath d='M24 2L46 24L24 46L2 24Z'/%3E%3Cpath d='M24 10L38 24L24 38L10 24Z' stroke-opacity='0.14'/%3E%3Cpath d='M24 19L29 24L24 29L19 24Z' stroke-opacity='0.18'/%3E%3Cpath d='M0 0L8 8M48 0L40 8M0 48L8 40M48 48L40 40' stroke-opacity='0.15'/%3E%3C/g%3E%3C/svg%3E");
+    background-size: 48px 48px;
+  }
+
+  /* Authentic Chaoshan temple crimson-lacquer hardcover with hot-stamped gold cloud & huiwen brocade (暗朱漆红烫金硬封) */
+  .yexun-shentie-crimson-cover {
+    background-color: #3d0f0d;
+    background-image:
+      radial-gradient(ellipse 95% 85% at 50% 45%, rgba(128, 32, 22, 0.42), rgba(28, 6, 5, 0.72) 100%),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%23dfb463' stroke-width='0.75' stroke-opacity='0.22'%3E%3Cpath d='M10 18c2-4 7-4 9 0 3-2 7 0 6 4 2 3-1 6-5 6H12c-4 0-6-3-4-6 0-2 1-3 2-4z'/%3E%3Cpath d='M36 42c2-3 6-3 8 0 3-2 6 0 5 3 2 3-1 5-4 5h-7c-3 0-5-2-4-5 0-1 1-2 2-3z'/%3E%3Cpath d='M4 4h10v10H4zM7 7h4v4H7z' stroke-opacity='0.16'/%3E%3Cpath d='M42 4h10v10H42zM45 7h4v4h-4z' stroke-opacity='0.16'/%3E%3Cpath d='M28 28l4 4-4 4-4-4z' stroke-opacity='0.18'/%3E%3C/g%3E%3C/svg%3E");
+    background-size: 100% 100%, 56px 56px;
+  }
+
+  /* Candlelit Chaoshan gold-flecked aged saffron memorial paper (烛照洒金老黄表纸) */
+  .yexun-shentie-paper {
+    background-image:
+      radial-gradient(ellipse 90% 72% at 50% 46%, rgba(238, 196, 118, 0.16), transparent 68%),
+      radial-gradient(ellipse 95% 95% at 50% 50%, transparent 48%, rgba(36, 18, 6, 0.42) 100%),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' seed='11' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23p)' opacity='0.15'/%3E%3Cg fill='%23f5d27a'%3E%3Crect x='18' y='24' width='2.6' height='1.8' transform='rotate(18 18 24)' opacity='0.44'/%3E%3Crect x='64' y='14' width='1.8' height='2.4' transform='rotate(-26 64 14)' opacity='0.36'/%3E%3Crect x='128' y='32' width='3' height='1.6' transform='rotate(34 128 32)' opacity='0.42'/%3E%3Crect x='158' y='74' width='2' height='2.2' transform='rotate(-14 158 74)' opacity='0.34'/%3E%3Crect x='92' y='62' width='2.4' height='1.5' transform='rotate(48 92 62)' opacity='0.38'/%3E%3Crect x='34' y='96' width='1.9' height='2.6' transform='rotate(-35 34 96)' opacity='0.4'/%3E%3Crect x='140' y='118' width='2.8' height='1.7' transform='rotate(22 140 118)' opacity='0.45'/%3E%3Crect x='76' y='142' width='2.2' height='1.9' transform='rotate(-18 76 142)' opacity='0.38'/%3E%3Crect x='22' y='156' width='2.6' height='1.4' transform='rotate(11 22 156)' opacity='0.35'/%3E%3Crect x='114' y='162' width='1.7' height='2.1' transform='rotate(-42 114 162)' opacity='0.32'/%3E%3C/g%3E%3C/svg%3E");
+    background-size: 100% 100%, 100% 100%, 180px 180px;
+  }
+
+  /* Stiff aged ivory-linen paper texture for vertical pasted title slips (古宣竖排题签纸) */
+  .yexun-shentie-ivory {
+    background-image:
+      linear-gradient(180deg, rgba(248, 238, 214, 0.24), rgba(118, 94, 58, 0.16)),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Cfilter id='i'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' seed='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23i)' opacity='0.1'/%3E%3C/svg%3E");
+    background-size: 100% 100%, 140px 140px;
+  }
+
+  /* Antique smoke-patinated golden-ochre silk brocade cover with rubbed corners & woven damask (陈旧烟熏金锦护封) */
+  .yexun-wendie-gold-cover {
+    background-color: #8f6b2e;
+    background-image:
+      radial-gradient(ellipse 84% 72% at 54% 46%, rgba(214, 174, 92, 0.28), rgba(92, 60, 18, 0.16) 64%, rgba(36, 21, 7, 0.64) 100%),
+      radial-gradient(circle at 14% 92%, rgba(28, 16, 6, 0.52), transparent 44%),
+      radial-gradient(circle at 88% 8%, rgba(42, 26, 8, 0.42), transparent 40%),
+      linear-gradient(104deg, rgba(226, 188, 108, 0.22) 0%, rgba(128, 90, 32, 0.08) 48%, rgba(44, 27, 8, 0.46) 100%),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Cfilter id='b'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' seed='19' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23b)' opacity='0.22'/%3E%3C/svg%3E"),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%234d330e' stroke-width='0.95' stroke-opacity='0.34'%3E%3Ccircle cx='0' cy='72' r='16'/%3E%3Ccircle cx='0' cy='72' r='26'/%3E%3Ccircle cx='0' cy='72' r='36'/%3E%3Ccircle cx='0' cy='72' r='46'/%3E%3Ccircle cx='72' cy='72' r='16'/%3E%3Ccircle cx='72' cy='72' r='26'/%3E%3Ccircle cx='72' cy='72' r='36'/%3E%3Ccircle cx='36' cy='36' r='16'/%3E%3Ccircle cx='36' cy='36' r='26'/%3E%3Ccircle cx='36' cy='36' r='36'/%3E%3Ccircle cx='36' cy='0' r='16'/%3E%3Ccircle cx='36' cy='0' r='26'/%3E%3C/g%3E%3C/svg%3E");
+    background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 140px 140px, 72px 72px;
+  }
+
+  /* Tea-stained, foxed old bamboo-Xuan pasted vertical title slip (陈旧茶渍古宣题签) */
+  .yexun-wendie-slip {
+    background-color: #d0bd98;
+    background-image:
+      radial-gradient(ellipse 88% 82% at 50% 45%, rgba(235, 220, 188, 0.34), rgba(164, 134, 86, 0.24) 68%, rgba(88, 58, 24, 0.42) 100%),
+      radial-gradient(circle at 22% 18%, rgba(118, 76, 30, 0.18), transparent 36%),
+      radial-gradient(circle at 78% 76%, rgba(104, 68, 26, 0.22), transparent 40%),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cfilter id='s'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' seed='7' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23s)' opacity='0.18'/%3E%3Cg fill='%236d471d'%3E%3Ccircle cx='18' cy='24' r='1.3' opacity='0.28'/%3E%3Ccircle cx='88' cy='32' r='1.8' opacity='0.2'/%3E%3Ccircle cx='42' cy='78' r='1.1' opacity='0.24'/%3E%3Ccircle cx='96' cy='94' r='1.6' opacity='0.22'/%3E%3Ccircle cx='28' cy='102' r='0.9' opacity='0.3'/%3E%3C/g%3E%3C/svg%3E");
+    background-size: 100% 100%, 100% 100%, 100% 100%, 120px 120px;
+  }
+
+  /* Weathered woodblock Seigaiha wave-scale border in faded sepia ink (旧版木刻海水纹边饰) */
+  .yexun-wendie-wave-border {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='22' viewBox='0 0 44 22'%3E%3Cg fill='none' stroke='%234b361d' stroke-width='1.05' stroke-opacity='0.58'%3E%3Cpath d='M0 22a11 11 0 0 1 22 0M4 22a7 7 0 0 1 14 0M7.5 22a3.5 3.5 0 0 1 7 0'/%3E%3Cpath d='M22 22a11 11 0 0 1 22 0M26 22a7 7 0 0 1 14 0M29.5 22a3.5 3.5 0 0 1 7 0'/%3E%3Cpath d='M-11 11a11 11 0 0 1 22 0M-7 11a7 7 0 0 1 14 0'/%3E%3Cpath d='M11 11a11 11 0 0 1 22 0M15 11a7 7 0 0 1 14 0M18.5 11a3.5 3.5 0 0 1 7 0'/%3E%3Cpath d='M33 11a11 11 0 0 1 22 0M37 11a7 7 0 0 1 14 0'/%3E%3C/g%3E%3C/svg%3E");
+    background-size: 44px 22px;
+    background-repeat: repeat;
+  }
+
+  /* Centuries-old smoke-yellowed, tea-stained & foxed laid Xuan inner page (百年烟熏茶渍老宣内页) */
+  .yexun-wendie-xuan {
+    background-color: #c8b28c;
+    background-image:
+      radial-gradient(ellipse 88% 82% at 50% 48%, rgba(232, 214, 178, 0.36), rgba(176, 146, 98, 0.24) 62%, rgba(78, 50, 20, 0.54) 100%),
+      radial-gradient(circle at 14% 16%, rgba(102, 64, 24, 0.28), transparent 38%),
+      radial-gradient(circle at 86% 84%, rgba(92, 56, 20, 0.34), transparent 44%),
+      radial-gradient(circle at 74% 24%, rgba(124, 84, 34, 0.16), transparent 30%),
+      repeating-linear-gradient(
+        0deg,
+        rgba(84, 58, 28, 0.045) 0px,
+        rgba(84, 58, 28, 0.045) 1px,
+        transparent 1px,
+        transparent 6px
+      ),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200' viewBox='0 0 200 200'%3E%3Cfilter id='x'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.78' numOctaves='4' seed='15' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23x)' opacity='0.24'/%3E%3Cg fill='%235c3a16'%3E%3Ccircle cx='24' cy='38' r='1.8' opacity='0.22'/%3E%3Ccircle cx='146' cy='28' r='2.4' opacity='0.16'/%3E%3Ccircle cx='78' cy='92' r='1.2' opacity='0.24'/%3E%3Ccircle cx='172' cy='118' r='2.1' opacity='0.18'/%3E%3Ccircle cx='42' cy='156' r='1.5' opacity='0.22'/%3E%3Ccircle cx='118' cy='174' r='2.6' opacity='0.15'/%3E%3Ccircle cx='164' cy='62' r='1.1' opacity='0.26'/%3E%3Ccircle cx='62' cy='18' r='1.4' opacity='0.2'/%3E%3C/g%3E%3C/svg%3E");
+    background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 6px, 200px 200px;
+  }
+
+  /* Irregular fiber-frayed deckled edge mask using SVG fractalNoise displacement (不规则宣纸纤维磨损边缘遮罩) */
+  .yexun-wendie-deckled-mask {
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 360 500' preserveAspectRatio='none'%3E%3Cdefs%3E%3Cfilter id='df' x='-6%25' y='-6%25' width='112%25' height='112%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.055 0.042' numOctaves='4' seed='23' result='n'/%3E%3CfeDisplacementMap in='SourceGraphic' in2='n' scale='10.5' xChannelSelector='R' yChannelSelector='G'/%3E%3C/filter%3E%3Cfilter id='df2' x='-6%25' y='-6%25' width='112%25' height='112%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.18 0.14' numOctaves='3' seed='41' result='n2'/%3E%3CfeDisplacementMap in='SourceGraphic' in2='n2' scale='4.5' xChannelSelector='R' yChannelSelector='G'/%3E%3C/filter%3E%3C/defs%3E%3Crect x='-8' y='4' width='363' height='492' fill='white' fill-opacity='0.78' filter='url(%23df2)'/%3E%3Crect x='-8' y='6' width='360' height='488' fill='white' filter='url(%23df)'/%3E%3Crect x='0' y='11' width='345' height='478' fill='white'/%3E%3C/svg%3E");
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 360 500' preserveAspectRatio='none'%3E%3Cdefs%3E%3Cfilter id='df' x='-6%25' y='-6%25' width='112%25' height='112%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.055 0.042' numOctaves='4' seed='23' result='n'/%3E%3CfeDisplacementMap in='SourceGraphic' in2='n' scale='10.5' xChannelSelector='R' yChannelSelector='G'/%3E%3C/filter%3E%3Cfilter id='df2' x='-6%25' y='-6%25' width='112%25' height='112%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.18 0.14' numOctaves='3' seed='41' result='n2'/%3E%3CfeDisplacementMap in='SourceGraphic' in2='n2' scale='4.5' xChannelSelector='R' yChannelSelector='G'/%3E%3C/filter%3E%3C/defs%3E%3Crect x='-8' y='4' width='363' height='492' fill='white' fill-opacity='0.78' filter='url(%23df2)'/%3E%3Crect x='-8' y='6' width='360' height='488' fill='white' filter='url(%23df)'/%3E%3Crect x='0' y='11' width='345' height='478' fill='white'/%3E%3C/svg%3E");
+    -webkit-mask-size: 100% 100%;
+    mask-size: 100% 100%;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+  }
+
+  /* Subtle hand-torn fiber-worn edge mask for the pasted vertical title slip (题签毛边遮罩) */
+  .yexun-wendie-slip-mask {
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 340' preserveAspectRatio='none'%3E%3Cdefs%3E%3Cfilter id='sf' x='-8%25' y='-4%25' width='116%25' height='108%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.11 0.07' numOctaves='3' seed='13' result='n'/%3E%3CfeDisplacementMap in='SourceGraphic' in2='n' scale='4.2' xChannelSelector='R' yChannelSelector='G'/%3E%3C/filter%3E%3C/defs%3E%3Crect x='2.5' y='2.5' width='115' height='335' fill='white' filter='url(%23sf)'/%3E%3Crect x='5' y='5' width='110' height='330' fill='white'/%3E%3C/svg%3E");
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 340' preserveAspectRatio='none'%3E%3Cdefs%3E%3Cfilter id='sf' x='-8%25' y='-4%25' width='116%25' height='108%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.11 0.07' numOctaves='3' seed='13' result='n'/%3E%3CfeDisplacementMap in='SourceGraphic' in2='n' scale='4.2' xChannelSelector='R' yChannelSelector='G'/%3E%3C/filter%3E%3C/defs%3E%3Crect x='2.5' y='2.5' width='115' height='335' fill='white' filter='url(%23sf)'/%3E%3Crect x='5' y='5' width='110' height='330' fill='white'/%3E%3C/svg%3E");
+    -webkit-mask-size: 100% 100%;
+    mask-size: 100% 100%;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+  }
+
+  /* Low-opacity aged mulberry-paper patina & fiber-grain surface overlay (陈旧纸面叠加层) */
+  .yexun-wendie-aging-overlay {
+    mix-blend-mode: multiply;
+    background-image:
+      radial-gradient(ellipse 84% 78% at 50% 50%, transparent 46%, rgba(62, 38, 14, 0.34) 100%),
+      radial-gradient(circle at 82% 18%, rgba(86, 54, 20, 0.24), transparent 36%),
+      radial-gradient(circle at 22% 84%, rgba(76, 46, 16, 0.28), transparent 42%),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cfilter id='ag'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65 0.92' numOctaves='4' seed='31' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0.58 0 0 0 0.24  0 0.44 0 0 0.16  0 0 0.26 0 0.08  0 0 0 0.48 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23ag)'/%3E%3Cg stroke='%235a3916' stroke-opacity='0.14' stroke-width='0.75' fill='none'%3E%3Cpath d='M14 42 Q48 39 86 45'/%3E%3Cpath d='M122 108 Q164 113 204 106'/%3E%3Cpath d='M28 168 Q74 164 118 172'/%3E%3Cpath d='M144 34 Q152 68 146 98'/%3E%3C/g%3E%3Cg fill='%234a2d10'%3E%3Ccircle cx='34' cy='58' r='1.5' opacity='0.22'/%3E%3Ccircle cx='168' cy='46' r='2.1' opacity='0.16'/%3E%3Ccircle cx='96' cy='132' r='1.3' opacity='0.24'/%3E%3Ccircle cx='188' cy='176' r='1.9' opacity='0.18'/%3E%3Ccircle cx='52' cy='194' r='1.2' opacity='0.2'/%3E%3C/g%3E%3C/svg%3E");
+    background-size: 100% 100%, 100% 100%, 100% 100%, 220px 220px;
+  }
+}
+
+/* Cursor-tracked warm candlelight reflection for buttons & parchment boards */
+.yexun-candle-glow {
+  --mx: 50%;
+  --my: 50%;
+}
+
+.yexun-candle-glow > .yexun-candle-spot {
+  opacity: 0;
+  transition: opacity 260ms ease;
+  background: radial-gradient(
+    180px circle at var(--mx) var(--my),
+    rgba(248, 216, 148, 0.22),
+    rgba(201, 168, 106, 0.06) 48%,
+    transparent 74%
+  );
+}
+
+.yexun-candle-glow:hover > .yexun-candle-spot {
+  opacity: 1;
+}
+
+.yexun-board-glow {
+  --mx: 50%;
+  --my: 50%;
+}
+
+.yexun-board-glow > .yexun-board-spot {
+  opacity: 0;
+  transition: opacity 320ms ease;
+  background: radial-gradient(
+    280px circle at var(--mx) var(--my),
+    rgba(242, 206, 134, 0.11),
+    rgba(122, 232, 221, 0.04) 45%,
+    transparent 72%
+  );
+}
+
+.yexun-board-glow:hover > .yexun-board-spot {
+  opacity: 1;
+}
+
+/* Tactile Jinshi vermilion seal stamp landing impression (朱印落款) */
+@keyframes yexunSealStamp {
+  0% {
+    opacity: 0;
+    transform: scale(1.24) rotate(-5.5deg);
+    filter: blur(1.5px);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(0.96) rotate(-2deg);
+    filter: blur(0);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(-2.5deg);
+    filter: blur(0);
+  }
+}
+
+.yexun-seal-stamp {
+  animation: yexunSealStamp 460ms cubic-bezier(0.16, 1, 0.3, 1) 240ms both;
+  will-change: transform, opacity;
+}
+
+/* Living spirit-ink flow along highlighted mystery-graph causal edges */
+@keyframes yexunThreadFlow {
+  0% {
+    stroke-dashoffset: 24;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+.yexun-thread-flow {
+  animation: yexunThreadFlow 1.6s linear infinite;
+}
+
+/* Subtle nocturnal lacquer backdrop for letterboxed desktop stage */
+.yexun-stage-backdrop {
+  background:
+    radial-gradient(ellipse 72% 58% at 50% 48%, rgba(28, 42, 62, 0.34), transparent 72%),
+    radial-gradient(ellipse 46% 36% at 22% 52%, rgba(160, 118, 56, 0.08), transparent 70%),
+    #030710;
+}
+
+/* Physical Xuan-paper folio curl & fold transition for CodexDrawer tabs */
+.yexun-page-stage {
+  perspective: 1450px;
+  perspective-origin: 50% 45%;
+}
+
+@keyframes yexunPageTurnNext {
+  0% {
+    opacity: 0.18;
+    transform: rotateY(-10.5deg) rotateX(1.2deg) translate3d(20px, 0, -22px) scaleX(0.972);
+  }
+  42% {
+    opacity: 0.94;
+    transform: rotateY(-2.4deg) rotateX(0.3deg) translate3d(3px, 0, -4px) scaleX(0.996);
+  }
+  100% {
+    opacity: 1;
+    transform: rotateY(0deg) rotateX(0deg) translate3d(0, 0, 0) scaleX(1);
+  }
+}
+
+@keyframes yexunPageTurnPrev {
+  0% {
+    opacity: 0.18;
+    transform: rotateY(10.5deg) rotateX(1.2deg) translate3d(-20px, 0, -22px) scaleX(0.972);
+  }
+  42% {
+    opacity: 0.94;
+    transform: rotateY(2.4deg) rotateX(0.3deg) translate3d(-3px, 0, -4px) scaleX(0.996);
+  }
+  100% {
+    opacity: 1;
+    transform: rotateY(0deg) rotateX(0deg) translate3d(0, 0, 0) scaleX(1);
+  }
+}
+
+@keyframes yexunPageCreaseNext {
+  0% {
+    opacity: 0;
+    transform: translate3d(88%, 0, 0) skewX(-5deg);
+  }
+  26% {
+    opacity: 0.92;
+  }
+  72% {
+    opacity: 0.45;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(-112%, 0, 0) skewX(-2deg);
+  }
+}
+
+@keyframes yexunPageCreasePrev {
+  0% {
+    opacity: 0;
+    transform: translate3d(-88%, 0, 0) skewX(5deg);
+  }
+  26% {
+    opacity: 0.92;
+  }
+  72% {
+    opacity: 0.45;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(112%, 0, 0) skewX(2deg);
+  }
+}
+
+@keyframes yexunPageDogear {
+  0% {
+    opacity: 0;
+    transform: scale(0.35);
+  }
+  30% {
+    opacity: 0.85;
+    transform: scale(1.06);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.18);
+  }
+}
+
+.yexun-page-turn-next {
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+  animation: yexunPageTurnNext 360ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: transform, opacity;
+}
+
+.yexun-page-turn-prev {
+  transform-origin: right center;
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+  animation: yexunPageTurnPrev 360ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: transform, opacity;
+}
+
+.yexun-page-crease-next {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(2, 6, 14, 0.46) 34%,
+    rgba(245, 217, 157, 0.16) 50%,
+    rgba(2, 6, 14, 0.28) 64%,
+    transparent 100%
+  );
+  animation: yexunPageCreaseNext 360ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: transform, opacity;
+}
+
+.yexun-page-crease-prev {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(2, 6, 14, 0.28) 36%,
+    rgba(245, 217, 157, 0.16) 50%,
+    rgba(2, 6, 14, 0.46) 66%,
+    transparent 100%
+  );
+  animation: yexunPageCreasePrev 360ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: transform, opacity;
+}
+
+.yexun-page-dogear-next {
+  transform-origin: bottom right;
+  background: linear-gradient(
+    135deg,
+    transparent 48%,
+    rgba(244, 214, 150, 0.24) 50%,
+    rgba(20, 17, 13, 0.72) 55%,
+    rgba(232, 198, 128, 0.16) 100%
+  );
+  animation: yexunPageDogear 350ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.yexun-page-dogear-prev {
+  transform-origin: bottom left;
+  background: linear-gradient(
+    225deg,
+    transparent 48%,
+    rgba(244, 214, 150, 0.24) 50%,
+    rgba(20, 17, 13, 0.72) 55%,
+    rgba(232, 198, 128, 0.16) 100%
+  );
+  animation: yexunPageDogear 350ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Chaoshan Woodcarving Lattice Frosted-Glass Scroll Sidebar (画卷侧边栏 · 潮汕金漆木雕窗棂) */
+.yexun-scroll-lattice-drawer {
+  transition:
+    transform 340ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 280ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform, opacity;
+}
+
+.yexun-scroll-lattice-panel {
+  background:
+    radial-gradient(ellipse 90% 52% at 14% 12%, rgba(218, 178, 108, 0.11), transparent 68%),
+    linear-gradient(
+      165deg,
+      rgba(12, 16, 24, 0.64) 0%,
+      rgba(18, 14, 12, 0.72) 52%,
+      rgba(9, 13, 22, 0.76) 100%
+    );
+  backdrop-filter: blur(18px) saturate(148%) brightness(0.92);
+  -webkit-backdrop-filter: blur(18px) saturate(148%) brightness(0.92);
+  border-top: 1px solid rgba(214, 174, 104, 0.44);
+  border-bottom: 1px solid rgba(214, 174, 104, 0.44);
+  border-left: 1px solid rgba(214, 174, 104, 0.34);
+  box-shadow:
+    -14px 12px 34px rgba(2, 5, 12, 0.64),
+    inset 0 1px 0 rgba(255, 236, 198, 0.12),
+    inset 0 -1px 0 rgba(214, 174, 104, 0.14),
+    inset 1px 0 0 rgba(255, 236, 198, 0.08);
+}
+
+.yexun-scroll-lattice-panel[data-tone="spirit"] {
+  background:
+    radial-gradient(ellipse 90% 52% at 14% 12%, rgba(92, 235, 224, 0.11), transparent 68%),
+    linear-gradient(
+      165deg,
+      rgba(8, 20, 28, 0.66) 0%,
+      rgba(10, 18, 26, 0.74) 55%,
+      rgba(6, 14, 22, 0.78) 100%
+    );
+  border-color: rgba(118, 236, 228, 0.38);
+}
+
+.yexun-scroll-lattice-panel[data-tone="crimson"] {
+  background:
+    radial-gradient(ellipse 90% 52% at 14% 12%, rgba(232, 102, 84, 0.14), transparent 68%),
+    linear-gradient(
+      165deg,
+      rgba(26, 12, 14, 0.72) 0%,
+      rgba(18, 10, 12, 0.78) 55%,
+      rgba(12, 8, 12, 0.82) 100%
+    );
+  border-color: rgba(235, 134, 114, 0.48);
+}
+
+/* Carved Rosewood / Sandalwood Vertical Scroll Roller Spine (檀木画轴轴柄) */
+.yexun-scroll-roller-handle {
+  background:
+    linear-gradient(
+      90deg,
+      rgba(56, 35, 22, 0.88) 0%,
+      rgba(32, 20, 14, 0.92) 48%,
+      rgba(20, 13, 10, 0.94) 100%
+    );
+  backdrop-filter: blur(14px) saturate(135%);
+  -webkit-backdrop-filter: blur(14px) saturate(135%);
+  border: 1px solid rgba(214, 174, 104, 0.44);
+  border-right: 1px solid rgba(214, 174, 104, 0.22);
+  box-shadow:
+    -6px 8px 22px rgba(2, 5, 12, 0.56),
+    inset 1px 0 0 rgba(255, 228, 176, 0.24),
+    inset -1px 0 0 rgba(0, 0, 0, 0.5);
+  transition:
+    opacity 260ms ease,
+    border-color 220ms ease,
+    box-shadow 220ms ease;
+}
+
+.yexun-scroll-roller-handle:hover,
+.yexun-scroll-roller-handle:focus-visible {
+  border-color: rgba(238, 204, 136, 0.74);
+  box-shadow:
+    -8px 10px 26px rgba(2, 5, 12, 0.66),
+    inset 1px 0 0 rgba(255, 236, 198, 0.34),
+    0 0 14px rgba(218, 178, 108, 0.18);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .yexun-scroll-lattice-drawer {
+    transition: opacity 150ms ease !important;
+  }
+  .yexun-reveal,
+  .yexun-ember,
+  .yexun-modal-reveal,
+  .yexun-panel-fade,
+  .yexun-toast-in,
+  .yexun-loading-sheen,
+  .yexun-qingshen-glyph,
+  .yexun-qingshen-glow,
+  .yexun-qingshen-line,
+  .yexun-qingshen-sub,
+  .yexun-scroll-part-left,
+  .yexun-scroll-part-right,
+  .yexun-scroll-seam-glow,
+  .yexun-sb-kenburns,
+  .yexun-sb-cut,
+  .yexun-scroll-drift,
+  .yexun-scroll-unveil,
+  .yexun-cutin-slice,
+  .yexun-cutin-zoom,
+  .yexun-story-jolt,
+  .yexun-sound-ripple,
+  .yexun-ember-bloom,
+  .yexun-hotspot-pulse,
+  .yexun-clue-cutin,
+  .yexun-colophon-unfurl,
+  .yexun-ink-shake,
+  .yexun-autoplay-bar,
+  .yexun-seal-stamp,
+  .yexun-thread-flow,
+  .yexun-page-turn-next,
+  .yexun-page-turn-prev,
+  .yexun-page-crease-next,
+  .yexun-page-crease-prev,
+  .yexun-page-dogear-next,
+  .yexun-page-dogear-prev,
+  .yexun-cta-float-shell,
+  .yexun-cta-aura,
+  .yexun-cta:hover .yexun-cta-shimmer,
+  .yexun-cta:focus-visible .yexun-cta-shimmer,
+  .yexun-cta:hover .yexun-cta-shimmer-trail,
+  .yexun-cta:focus-visible .yexun-cta-shimmer-trail,
+  .yexun-scroll-card:hover .yexun-scroll-shimmer {
+    animation: none !important;
+  }
+  .yexun-scroll-part-left,
+  .yexun-scroll-part-right,
+  .yexun-scroll-seam-glow,
+  .yexun-scroll-unveil,
+  .yexun-sound-ripple,
+  .yexun-page-crease-next,
+  .yexun-page-crease-prev,
+  .yexun-page-dogear-next,
+  .yexun-page-dogear-prev,
+  .yexun-candle-glow > .yexun-candle-spot,
+  .yexun-board-glow > .yexun-board-spot,
+  .yexun-interlude-rain,
+  .yexun-lantern-halo,
+  .yexun-spirit-mote,
+  .yexun-puddle-step-wave,
+  .yexun-puddle-sole-glint,
+  .yexun-ash-streak,
+  .yexun-shears-glint,
+  .yexun-lamp-dwindle,
+  .yexun-interlude-pan-idle,
+  .yexun-ink-brush-wipe,
+  .yexun-ink-mist-drift,
+  .yexun-ink-ribbon-flow,
+  .yexun-ink-ribbon-slow,
+  .yexun-ink-backflow-fast,
+  .yexun-ink-resonance-ring,
+  .yexun-ink-water-shimmer,
+  .yexun-ink-core-breath,
+  .yexun-ink-flame-dance,
+  .yexun-ink-crisis-flame,
+  .yexun-ink-wave-surge,
+  .yexun-ink-arc-draw,
+  .yexun-ink-shadow-creep,
+  .yexun-ink-drip,
+  .yexun-shears-blade-sweep,
+  .yexun-ink-draft-sweep {
+    animation: none !important;
+    opacity: 0 !important;
+    display: none !important;
+  }
+}
+

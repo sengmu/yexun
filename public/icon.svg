@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="bgGlow" cx="50%" cy="46%" r="54%">
+      <stop offset="0%" stop-color="#14233b" />
+      <stop offset="65%" stop-color="#070e1c" />
+      <stop offset="100%" stop-color="#040811" />
+    </radialGradient>
+    <radialGradient id="lanternGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffd98a" stop-opacity="0.92" />
+      <stop offset="55%" stop-color="#d49342" stop-opacity="0.45" />
+      <stop offset="100%" stop-color="#d49342" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="lanternBody" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffe7b0" />
+      <stop offset="55%" stop-color="#d89b48" />
+      <stop offset="100%" stop-color="#9e5b27" />
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#bgGlow)" />
+  <circle cx="256" cy="248" r="172" fill="url(#lanternGlow)" />
+  <circle cx="256" cy="248" r="190" fill="none" stroke="#c9a86a" stroke-opacity="0.42" stroke-width="4" />
+  <circle cx="256" cy="248" r="176" fill="none" stroke="#7ae8dd" stroke-opacity="0.28" stroke-width="2" />
+  <!-- Top hanger -->
+  <line x1="256" y1="86" x2="256" y2="132" stroke="#c9a86a" stroke-width="6" stroke-linecap="round" />
+  <rect x="218" y="130" width="76" height="16" rx="4" fill="#c9a86a" />
+  <!-- Lantern body -->
+  <ellipse cx="256" cy="242" rx="76" ry="96" fill="url(#lanternBody)" stroke="#f6d591" stroke-width="4" />
+  <path d="M218 152 C196 202 196 282 218 332" fill="none" stroke="#7c3e18" stroke-opacity="0.48" stroke-width="3" />
+  <path d="M294 152 C316 202 316 282 294 332" fill="none" stroke="#7c3e18" stroke-opacity="0.48" stroke-width="3" />
+  <line x1="256" y1="146" x2="256" y2="338" stroke="#7c3e18" stroke-opacity="0.35" stroke-width="2.5" />
+  <!-- Character mark -->
+  <text x="256" y="264" text-anchor="middle" fill="#231208" font-family="serif" font-size="72" font-weight="600">巡</text>
+  <!-- Bottom cap & tassel -->
+  <rect x="220" y="336" width="72" height="15" rx="4" fill="#c9a86a" />
+  <line x1="256" y1="351" x2="256" y2="416" stroke="#c9a86a" stroke-width="6" stroke-linecap="round" />
+  <line x1="242" y1="355" x2="236" y2="404" stroke="#a67c3b" stroke-width="3" stroke-linecap="round" />
+  <line x1="270" y1="355" x2="276" y2="404" stroke="#a67c3b" stroke-width="3" stroke-linecap="round" />
+</svg>
