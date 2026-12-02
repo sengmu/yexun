@@ -63,6 +63,10 @@ export class YexunAudio {
   private previewSource: AudioBufferSourceNode | null = null;
   private previewGain: GainNode | null = null;
   private previewKind: string | null = null;
+  private voiceCueSource: AudioBufferSourceNode | null = null;
+  private voiceCueGain: GainNode | null = null;
+  private missingOptionalCues = new Set<string>();
+  private lastVoiceBarkMs = 0;
   private pendingPreloadKinds = new Set<string>();
   private threatPulseCd = 0.6;
   private urgencyPulseCd = 0.9;
@@ -698,37 +702,56 @@ export class YexunAudio {
       gainPeak = 0.034;
     }
 
-    const emotionPitch = emotion === "twist" ? 0.96 : emotion === "urgent" ? 1.045 : 1.0;
-    const f0 = baseHz * stepMult * emotionPitch * (spirit ? 0.92 : 1.0);
+    const emotionPitch = emotion === "twist" ? 0.96 : emotion === "urgent" ? 1.055 : 1.0;
+    const f0 = baseHz * stepMult * emotionPitch * (spirit ? 0.94 : 1.0);
     const fEnd =
       inflection === "question"
-        ? f0 * 1.095
+        ? f0 * 1.18
         : inflection === "exclaim"
-          ? f0 * 0.96
-          : f0 * 0.89;
-    const speedAtten = Math.max(0.58, Math.min(1.12, (immersive ? 1.08 : 0.92) / Math.sqrt(speedRatio)));
-    const emotionGain = emotion === "twist" ? 1.15 : emotion === "urgent" ? 1.1 : 1.0;
-    const level = gainPeak * speedAtten * emotionGain * (inflection === "exclaim" ? 1.16 : 1.0);
+          ? f0 * 1.05
+          : f0 * 0.91;
+    const speedAtten = Math.max(0.64, Math.min(1.16, (immersive ? 1.1 : 0.96) / Math.sqrt(speedRatio)));
+    const emotionGain = emotion === "twist" ? 1.22 : emotion === "urgent" ? 1.15 : 1.0;
+    // Boosted Ghost Trick-style crisp presence so every character's voice texture reads clearly
+    const level = gainPeak * 1.55 * speedAtten * emotionGain * (inflection === "exclaim" ? 1.24 : 1.0);
 
     const out = this.createSpatialOutput(ctx, opts?.stereoPan ?? 0, 1.0);
     const lpf = ctx.createBiquadFilter();
     lpf.type = "lowpass";
-    lpf.frequency.setValueAtTime(spirit ? lpfHz * 0.72 : lpfHz * (emotion === "twist" ? 1.12 : 1.0), now);
-    lpf.Q.value = emotion === "twist" ? 1.45 : 1.1;
+    lpf.frequency.setValueAtTime(
+      (spirit ? lpfHz * 1.08 : lpfHz * 1.48) * (emotion === "twist" ? 1.15 : 1.0),
+      now,
+    );
+    lpf.Q.value = emotion === "twist" ? 1.55 : inflection === "exclaim" ? 1.35 : 1.12;
     lpf.connect(out);
 
     const osc = ctx.createOscillator();
     const g = ctx.createGain();
     osc.type = wave;
     osc.frequency.setValueAtTime(f0, now);
-    osc.frequency.exponentialRampToValueAtTime(Math.max(80, fEnd), now + decaySec);
+    osc.frequency.exponentialRampToValueAtTime(Math.max(85, fEnd), now + decaySec);
     g.gain.setValueAtTime(0.0001, now);
-    g.gain.linearRampToValueAtTime(level, now + 0.006);
+    g.gain.linearRampToValueAtTime(level, now + 0.0035);
     g.gain.exponentialRampToValueAtTime(0.0001, now + decaySec);
     osc.connect(g);
     g.connect(lpf);
     osc.start(now);
     osc.stop(now + decaySec + 0.02);
+
+    // Shu Takumi-style crisp 3ms consonant articulation transient (wood/jade/bamboo bite)
+    const bite = ctx.createOscillator();
+    const biteG = ctx.createGain();
+    bite.type = "triangle";
+    const biteHz = Math.min(3200, f0 * (inflection === "exclaim" ? 3.4 : 2.7));
+    bite.frequency.setValueAtTime(biteHz, now);
+    bite.frequency.exponentialRampToValueAtTime(Math.max(180, f0 * 1.1), now + 0.012);
+    biteG.gain.setValueAtTime(0.0001, now);
+    biteG.gain.linearRampToValueAtTime(level * (inflection === "exclaim" ? 0.58 : 0.36), now + 0.0018);
+    biteG.gain.exponentialRampToValueAtTime(0.0001, now + 0.015);
+    bite.connect(biteG);
+    biteG.connect(out);
+    bite.start(now);
+    bite.stop(now + 0.018);
 
     // Subtle wooden/silk overtone body
     const ov = ctx.createOscillator();
@@ -737,12 +760,111 @@ export class YexunAudio {
     ov.frequency.setValueAtTime(f0 * harmonicRatio, now);
     ov.frequency.exponentialRampToValueAtTime(Math.max(120, fEnd * harmonicRatio), now + decaySec * 0.72);
     og.gain.setValueAtTime(0.0001, now);
-    og.gain.linearRampToValueAtTime(level * harmonicMix, now + 0.005);
+    og.gain.linearRampToValueAtTime(level * harmonicMix, now + 0.004);
     og.gain.exponentialRampToValueAtTime(0.0001, now + decaySec * 0.72);
     ov.connect(og);
     og.connect(lpf);
     ov.start(now);
     ov.stop(now + decaySec + 0.015);
+  }
+
+  /**
+   * Ghost Trick × Chaoshan Opera corner witness cut-in sting:
+   * - 'startled': crisp bamboo clapper double-snap + taut string glint
+   * - 'urgent': driving rapid muyu/drum-rim alert
+   * - 'relieved': warm rising Chaoshan bronze bell fifth
+   */
+  public playWitnessCutInSting(
+    mood: "startled" | "relieved" | "urgent" = "startled",
+    stereoPan = 0,
+  ): void {
+    if (this.volMute || this.volFx <= 0.001 || this.paused) return;
+    const ctx = this.ensureContext();
+    if (!ctx || !this.fxBus || ctx.state !== "running") return;
+    const now = ctx.currentTime;
+    const out = this.createSpatialOutput(ctx, stereoPan, 1.0);
+
+    const notes =
+      mood === "relieved"
+        ? [392.0, 587.33]
+        : mood === "urgent"
+          ? [329.63, 440.0]
+          : [523.25, 783.99];
+    notes.forEach((hz, idx) => {
+      const t0 = now + idx * (mood === "relieved" ? 0.055 : 0.032);
+      const osc = ctx.createOscillator();
+      const g = ctx.createGain();
+      osc.type = mood === "relieved" ? "sine" : "triangle";
+      osc.frequency.setValueAtTime(hz, t0);
+      osc.frequency.exponentialRampToValueAtTime(
+        mood === "startled" ? hz * 1.08 : hz * 0.96,
+        t0 + 0.14,
+      );
+      g.gain.setValueAtTime(0.0001, t0);
+      g.gain.linearRampToValueAtTime(idx === 0 ? 0.058 : 0.048, t0 + 0.004);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + (mood === "relieved" ? 0.28 : 0.16));
+      osc.connect(g);
+      g.connect(out);
+      osc.start(t0);
+      osc.stop(t0 + 0.3);
+    });
+  }
+
+  /**
+   * Wuhe (《乌合之众》)-inspired atmospheric voiceover / short Chaoshan character bark player.
+   * Gracefully skips if the optional `/audio/vo_*.mp3` asset has not been generated yet,
+   * stops any prior voice cue cleanly on panel skip, and gently ducks BGM while speaking.
+   */
+  public tryPlayOptionalVoiceCue(
+    cueKind: string,
+    stereoPan = 0,
+    db = -2.0,
+    isBark = false,
+  ): void {
+    if (!this.dialogueVoiceEnabled || this.volMute || this.volFx <= 0.001 || this.paused) return;
+    if (typeof window === "undefined") return;
+    if (this.missingOptionalCues.has(cueKind)) return;
+    const nowMs = typeof performance !== "undefined" ? performance.now() : Date.now();
+    if (isBark && nowMs - this.lastVoiceBarkMs < 4200) return;
+    const ctx = this.ensureContext();
+    if (!ctx || !this.fxBus) return;
+    if (isBark) this.lastVoiceBarkMs = nowMs;
+
+    if (this.voiceCueSource) {
+      try {
+        this.voiceCueSource.stop();
+        this.voiceCueSource.disconnect();
+        this.voiceCueGain?.disconnect();
+      } catch {
+        // ignore
+      }
+      this.voiceCueSource = null;
+      this.voiceCueGain = null;
+    }
+
+    void this.loadBuffer(cueKind).then((buf) => {
+      if (!buf) {
+        this.missingOptionalCues.add(cueKind);
+        return;
+      }
+      if (!this.ctx || !this.fxBus || this.paused || this.volMute) return;
+      this.musDuckTimer = Math.max(this.musDuckTimer, Math.min(3.8, buf.duration * 0.92));
+      this.applyVolumes();
+      const src = this.ctx.createBufferSource();
+      src.buffer = buf;
+      const g = this.ctx.createGain();
+      g.gain.value = dbToLinear(db);
+      const out = this.createSpatialOutput(this.ctx, stereoPan, 1.0);
+      src.connect(g);
+      g.connect(out);
+      try {
+        src.start();
+        this.voiceCueSource = src;
+        this.voiceCueGain = g;
+      } catch {
+        // ignore
+      }
+    });
   }
 
   /** Subtle woodblock/paper tap dynamically weighted to dialogue character cadence */

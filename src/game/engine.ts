@@ -1890,14 +1890,14 @@ export class YexunEngine {
     this.assets.preload(files);
 
     const chapterAudio: Record<number, string[]> = {
-      1: ['bgm_00_title', 'bgm_ch1_temple', 'amb_realm', 'amb_spirit', 'jump', 'land', 'incense', 'sticks', 'palanquin', 'candle', 'flag', 'beam', 'crackers', 'gong'],
-      2: ['bgm_00_interlude', 'bgm_ch2_street', 'amb2_realm', 'amb2_spirit', 'jump', 'land', 'gong', 'flag', 'palanquin', 'crackers', 'sign', 'lantern'],
-      3: ['bgm_ch3_clan', 'amb3_realm', 'amb3_spirit', 'amb3_store', 'jump', 'land', 'bell', 'flag', 'crackers', 'incense'],
-      4: ['bgm_ch4_bridge', 'amb4_realm', 'amb4_spirit', 'jump', 'land', 'bridgerope', 'bridgebell', 'sedanrope', 'papercargo', 'riverlamp', 'boat', 'shrine', 'gong'],
-      5: ['bgm_ch5_vigil', 'amb5_realm', 'amb5_spirit', 'jump', 'land', 'everlamp', 'oilpot', 'palanquin', 'gong', 'porridge', 'kueh'],
-      6: ['bgm_00_interlude', 'bgm_ch6_dual', 'amb5_realm', 'amb5_spirit', 'jump', 'land', 'everlamp', 'oilpot', 'palanquin', 'gong', 'drum', 'porridge', 'kueh', 'bang', 'horse'],
-      7: ['bgm_00_interlude', 'bgm_ch7_storm63', 'amb4_realm', 'amb4_spirit', 'jump', 'land', 'bridgerope', 'bridgebell', 'sedanrope', 'riverlamp', 'boat', 'shrine', 'gong', 'drum', 'bell'],
-      8: ['bgm_08_orthodox', 'bgm_08_dispel', 'amb6_alley', 'amb6_dawn', 'jump', 'land', 'templebell', 'deepgong', 'doorring_rust', 'doorring_clear', 'gong', 'drum', 'bell'],
+      1: ['bgm_00_title', 'bgm_ch1_temple', 'vo_open_1', 'vo_open_2', 'vo_open_3', 'vo_open_4', 'vo_open_5', 'vo_bark_adi', 'vo_bark_ayong', 'vo_bark_miaozhu', 'vo_bark_xiaoying', 'amb_realm', 'amb_spirit', 'jump', 'land', 'incense', 'sticks', 'palanquin', 'candle', 'flag', 'beam', 'crackers', 'gong'],
+      2: ['bgm_00_interlude', 'bgm_ch2_street', 'vo_interlude_1', 'vo_bark_lianshen', 'vo_bark_xiaoying', 'amb2_realm', 'amb2_spirit', 'jump', 'land', 'gong', 'flag', 'palanquin', 'crackers', 'sign', 'lantern'],
+      3: ['bgm_ch3_clan', 'vo_bark_shuisheng', 'vo_bark_keeper', 'vo_bark_liushu', 'amb3_realm', 'amb3_spirit', 'amb3_store', 'jump', 'land', 'bell', 'flag', 'crackers', 'incense'],
+      4: ['bgm_ch4_bridge', 'vo_bark_ayong', 'vo_bark_liushu', 'amb4_realm', 'amb4_spirit', 'jump', 'land', 'bridgerope', 'bridgebell', 'sedanrope', 'papercargo', 'riverlamp', 'boat', 'shrine', 'gong'],
+      5: ['bgm_ch5_vigil', 'vo_bark_miaozhu', 'vo_bark_adi', 'vo_bark_lianshen', 'vo_bark_liushu', 'amb5_realm', 'amb5_spirit', 'jump', 'land', 'everlamp', 'oilpot', 'palanquin', 'gong', 'porridge', 'kueh'],
+      6: ['bgm_00_interlude', 'bgm_ch6_dual', 'vo_interlude_2', 'vo_bark_keeper', 'amb5_realm', 'amb5_spirit', 'jump', 'land', 'everlamp', 'oilpot', 'palanquin', 'gong', 'drum', 'porridge', 'kueh', 'bang', 'horse'],
+      7: ['bgm_00_interlude', 'bgm_ch7_storm63', 'vo_interlude_3', 'vo_bark_liushu', 'amb4_realm', 'amb4_spirit', 'jump', 'land', 'bridgerope', 'bridgebell', 'sedanrope', 'riverlamp', 'boat', 'shrine', 'gong', 'drum', 'bell'],
+      8: ['bgm_08_orthodox', 'bgm_08_dispel', 'vo_bark_liushu', 'vo_bark_lianshen', 'vo_bark_adi', 'amb6_alley', 'amb6_dawn', 'jump', 'land', 'templebell', 'deepgong', 'doorring_rust', 'doorring_clear', 'gong', 'drum', 'bell'],
     };
     this.audio.preloadSounds(chapterAudio[ch] ?? ['jump', 'land']);
 
@@ -4742,6 +4742,7 @@ export class YexunEngine {
   }
 
   private playOpeningPanelCue(idx: number): void {
+    this.audio.tryPlayOptionalVoiceCue(`vo_open_${idx + 1}`, 0, -1.8, false);
     if (idx === 0) {
       this.audio.playGong(-22, 0.92);
     } else if (idx === 1) {
@@ -4771,6 +4772,9 @@ export class YexunEngine {
   }
 
   private playInterludePanelCue(id: InterludeId, panelIdx: number): void {
+    if (panelIdx === 0) {
+      this.audio.tryPlayOptionalVoiceCue(`vo_interlude_${id}`, 0, -1.8, false);
+    }
     if (id === 1) {
       if (panelIdx === 0) {
         this.audio.playObjectFoley('rope');
@@ -12201,6 +12205,11 @@ export class YexunEngine {
     const screenX = fx - this.camX;
     // Always dock on the opposite half of the stage so the cut-in never covers the acted vessel or witness
     const side: 'left' | 'right' = screenX >= 640 ? 'left' : 'right';
+    const cutPan = side === 'left' ? -0.36 : 0.36;
+    this.audio.playWitnessCutInSting(mood, cutPan);
+    if (['adi', 'ayong', 'miaozhu', 'xiaoying', 'lianshen', 'shuisheng', 'keeper', 'liushu'].includes(cid)) {
+      this.audio.tryPlayOptionalVoiceCue(`vo_bark_${cid}`, cutPan, -2.5, true);
+    }
     this.witnessCutIn = {
       cid,
       name,

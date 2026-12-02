@@ -65,9 +65,9 @@ export default defineConfig(() => {
               urlPattern: /\/audio\/.*\.(?:mp3|ogg|wav)$/i,
               handler: 'CacheFirst',
               options: {
-                cacheName: 'yexun-audio-cache-v2',
+                cacheName: 'yexun-audio-cache-v3',
                 expiration: {
-                  maxEntries: 100,
+                  maxEntries: 120,
                   maxAgeSeconds: 60 * 60 * 24 * 90,
                 },
                 cacheableResponse: { statuses: [0, 200] },

@@ -456,6 +456,26 @@ function verifyAssets(): void {
     audioRefs.add(s.altKind);
     for (const sample of s.samples) audioRefs.add(sample.fxKind);
   }
+  for (const vo of [
+    'vo_open_1',
+    'vo_open_2',
+    'vo_open_3',
+    'vo_open_4',
+    'vo_open_5',
+    'vo_interlude_1',
+    'vo_interlude_2',
+    'vo_interlude_3',
+    'vo_bark_miaozhu',
+    'vo_bark_liushu',
+    'vo_bark_lianshen',
+    'vo_bark_adi',
+    'vo_bark_ayong',
+    'vo_bark_xiaoying',
+    'vo_bark_keeper',
+    'vo_bark_shuisheng',
+  ]) {
+    audioRefs.add(vo);
+  }
 
   const srcFiles = ['src/game/engine.ts', 'src/game/audio.ts', 'src/game/data.ts'];
   const soundRegex = /(?:playFx|playSound|playNodeFx|startAmbience|setAmbiencePair)\(\s*['"]([a-z0-9_]+)['"]/g;
