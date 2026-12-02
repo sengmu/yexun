@@ -495,7 +495,7 @@ export const CH7_FB_NODES: Record<string, NodeDef> = {
 export const CH7_FB_GRAPH: Record<string, string[]> = {
   // West Bank (separated from East Bank `gong` by the raging mountain flood until bridged by `midair_ember7`!)
   shrine: ["lampstand", "minisedan"],
-  lampstand: ["shrine", "minisedan", "sedanrope", "bridgerope"],
+  lampstand: ["shrine", "minisedan", "sedanrope", "bridgerope", "bridgebell"],
   minisedan: ["shrine", "lampstand", "sedanrope", "bridgerope"],
   sedanrope: ["lampstand", "minisedan", "bridgerope", "bridgebell"],
   bridgerope: ["lampstand", "minisedan", "sedanrope", "bridgebell", "drum"],
