@@ -148,7 +148,7 @@ export const SOUNDSCAPE_CATALOG: SoundscapeEntry[] = [
     chapter: 1,
     title: '一炷香前 · 宫埕夜雨',
     scene: '老爷宫埕 · 营老爷启行前',
-    bgmLabel: '潮乐 · 一炷香前（轻三六）',
+    bgmLabel: '潮乐 · 一炷香前（重三六）',
     bgmKind: 'bgm_ch1_temple',
     altBgmLabel: '潮乐 · 溪尾夜引（标题引子）',
     altBgmKind: 'bgm_00_title',
@@ -156,7 +156,7 @@ export const SOUNDSCAPE_CATALOG: SoundscapeEntry[] = [
     realmKind: 'amb_realm',
     altLabel: '灵域凝止',
     altKind: 'amb_spirit',
-    note: '潮汕营老爷启轿前必先燃香鸣锣、放鞭炮开道。配乐以轻三六调椰胡与双竹槌扬琴留白起引，衬出雨夜大锣与神轿铃铛的庄重回响。',
+    note: '潮汕营老爷启轿前必先燃香鸣锣、放鞭炮开道。配乐以重三六调低沉椰胡与紧促古筝拨弦暗涌起引，衬出雨夜断绳危机与神轿铃铛的肃穆回响。',
     samples: [
       { label: '潮州大锣', fxKind: 'gong' },
       { label: '神轿启摇', fxKind: 'palanquin' },
@@ -196,7 +196,7 @@ export const SOUNDSCAPE_CATALOG: SoundscapeEntry[] = [
     samples: [
       { label: '纸扎马铃', fxKind: 'horse' },
       { label: '祠堂大鼓', fxKind: 'drum' },
-      { label: '翻页旧册', fxKind: 'sign' },
+      { label: '翻页旧册', fxKind: 'book_flip' },
     ],
   },
   {
@@ -263,7 +263,7 @@ export const SOUNDSCAPE_CATALOG: SoundscapeEntry[] = [
     note: '长明灯油倾洒将尽，苍凉活五悲调伴双魂跨溪借重举灯摇铃、合击西巷重锣，敲响穿越甲子的救命铜音。',
     samples: [
       { label: '旧桥铜铃', fxKind: 'bridgebell' },
-      { label: '西巷重锣', fxKind: 'gong' },
+      { label: '西巷重锣', fxKind: 'deepgong' },
       { label: '水灯入溪', fxKind: 'riverlamp' },
     ],
   },

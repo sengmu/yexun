@@ -1661,8 +1661,58 @@ export class YexunAudio {
   }
 
   /** Synthesized material-specific tactile foley accent layered on Living-Realm object actions */
-  public playObjectFoley(id: string, stereoPan = 0, distAtten = 1.0): void {
+  public playObjectFoley(id: string, stereoPan = 0, distAtten = 1.0, fallbackOnly = false): void {
     if (this.volMute || this.volFx <= 0.001 || this.paused) return;
+    const foleyBufferMap: Record<string, string> = {
+      rope: "sedanrope",
+      sedan: "palanquin",
+      sedanrope: "sedanrope",
+      bridgerope: "bridgerope",
+      palanquin: "palanquin",
+      minisedan: "paper_rustle",
+      sedanrem: "paper_rustle",
+      paperfig: "paper_rustle",
+      bamboo: "paper_rustle",
+      incense: "incense",
+      censer: "incense",
+      hallcenser: "incense",
+      oldcenser: "incense",
+      shrine: "shrine",
+      candle: "candle",
+      lantern: "lantern",
+      lampstand: "lantern",
+      riverlamp: "riverlamp",
+      everlamp: "everlamp",
+      vat: "vat_splash",
+      teasign: "teasign_hook",
+      teatable: "kettle_boil",
+      roster: "book_flip",
+      chest: "camphor_chest",
+      bell: "bell",
+      bridgebell: "bridgebell",
+      templebell: "templebell",
+      doorring: "doorring_clear",
+      gong: "gong",
+      deepgong: "deepgong",
+      drum: "drum",
+      gengbang: "bang",
+      sticks: "sticks",
+      flag: "flag",
+      umbrella: "umbrella",
+      sign: "sign",
+      boat: "boat",
+      porridge: "porridge",
+      crackers: "crackers",
+      horse: "horse",
+      beam: "beam",
+    };
+    const mapped = foleyBufferMap[id];
+    if (mapped && this.buffers.has(mapped)) {
+      if (!fallbackOnly) {
+        this.playSpatialFx(mapped, -4.5, stereoPan, distAtten, 0.025);
+      }
+      return;
+    }
     const ctx = this.ensureContext();
     if (!ctx || !this.fxBus || ctx.state !== "running") return;
     const now = ctx.currentTime;

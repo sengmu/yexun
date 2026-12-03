@@ -36,10 +36,10 @@ BGM_SPECS = [
     (
         "bgm_00_title",
         "溪尾夜引（标题与序幕）",
-        52,
-        "F major",
+        50,
+        "D minor",
         42.0,
-        "instrumental, traditional Chinese Chaoshan chamber music, erhu, yehu bowed fiddle, yangqin dulcimer, plucked guzheng low ostinato, rainy midnight temple mystery, atmospheric, nostalgic, clean studio acoustic, no vocals",
+        "instrumental, dark atmospheric Chinese Chaoshan midnight ritual mystery, mournful low erhu and yehu bowed silk string, sparse resonant yangqin dulcimer minor notes, deep plucked guzheng bass ostinato, distant bronze temple bell, rainy night suspense, somber, studio acoustic, no vocals",
     ),
     (
         "bgm_00_interlude",
@@ -53,9 +53,9 @@ BGM_SPECS = [
         "bgm_ch1_temple",
         "一炷香前（第一章 王爷宫埕）",
         60,
-        "G major",
+        "C minor",
         44.0,
-        "instrumental, clever puzzle investigation music played on traditional Chinese instruments, bright crisp yangqin dulcimer ostinato, singing erhu and guzheng melody, lively subtle nocturnal rhythm, clear studio acoustic, no vocals",
+        "instrumental, tense nocturnal Chinese detective puzzle suspense music, taut rhythmic low plucked guzheng and pipa minor ostinato, subdued mysterious yangqin dulcimer pulse, haunting restrained erhu melody, midnight temple forecourt rain crisis, urgent race against burning incense, studio acoustic, no vocals",
     ),
     (
         "bgm_ch2_street",
@@ -84,10 +84,10 @@ BGM_SPECS = [
     (
         "bgm_ch5_vigil",
         "长明守更（第五章 老爷宫守夜）",
-        52,
-        "F major",
+        50,
+        "G minor",
         46.0,
-        "instrumental, tender Chinese traditional nocturnal chamber duet, clear warm erhu violin-like melody and shimmering yangqin dulcimer chords, gentle plucked guzheng accompaniment, intimate temple candlelight, studio acoustic, no vocals",
+        "instrumental, hushed nocturnal Chinese chamber suspense vigil, fragile trembling yangqin minor harmonics, low breathy xiao flute and sorrowful yehu bowed string duet, quiet heartbeat plucked guzheng bass, flickering soul lamp in cold midnight rain, solemn, poignant, studio acoustic, no vocals",
     ),
     (
         "bgm_ch6_dual",
@@ -206,7 +206,7 @@ def main() -> None:
         print(f"[{idx:02d}/{len(jobs)}] Generating {track_id} ({dur_s:.0f}s, {bpm} BPM, {keyscale}) — {title}...")
         best_arr = None
         best_score = -1e9
-        for attempt in range(4):
+        for attempt in range(2):
             gen = torch.Generator(device="cpu").manual_seed(880200 + idx * 131 + attempt * 997)
             res = pipe(
                 prompt=prompt,

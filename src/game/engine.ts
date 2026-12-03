@@ -1890,14 +1890,14 @@ export class YexunEngine {
     this.assets.preload(files);
 
     const chapterAudio: Record<number, string[]> = {
-      1: ['bgm_00_title', 'bgm_ch1_temple', 'vo_open_1', 'vo_open_2', 'vo_open_3', 'vo_open_4', 'vo_open_5', 'vo_ch1_adi_wet', 'vo_ch1_ayong_pole', 'vo_ch1_miaozhu_fire', 'vo_ch1_xiaoying_pa', 'amb_realm', 'amb_spirit', 'jump', 'land', 'incense', 'sticks', 'palanquin', 'candle', 'flag', 'beam', 'crackers', 'gong'],
-      2: ['bgm_00_interlude', 'bgm_ch2_street', 'vo_interlude_1', 'vo_interlude_1_liushu', 'vo_ch2_xishu_ripple', 'vo_ch2_acheng_eaves', 'vo_ch2_acheng_steady', 'vo_ch2_lianshen_vat', 'vo_ch2_xishu_rope', 'amb2_realm', 'amb2_spirit', 'jump', 'land', 'gong', 'flag', 'palanquin', 'crackers', 'sign', 'lantern'],
-      3: ['bgm_ch3_clan', 'vo_ch3_shuisheng_lie', 'amb3_realm', 'amb3_spirit', 'amb3_store', 'jump', 'land', 'bell', 'flag', 'crackers', 'incense'],
-      4: ['bgm_ch4_bridge', 'vo_ch4_azao_truth', 'amb4_realm', 'amb4_spirit', 'jump', 'land', 'bridgerope', 'bridgebell', 'sedanrope', 'papercargo', 'riverlamp', 'boat', 'shrine', 'gong'],
-      5: ['bgm_ch5_vigil', 'vo_ch5_acheng_twist', 'amb5_realm', 'amb5_spirit', 'jump', 'land', 'everlamp', 'oilpot', 'palanquin', 'gong', 'porridge', 'kueh'],
-      6: ['bgm_00_interlude', 'bgm_ch6_dual', 'vo_interlude_2', 'vo_interlude_2_keeper', 'vo_interlude_2_azao', 'vo_ch6_keeper_horse', 'vo_ch6_keeper_fig', 'vo_ch6_keeper_burn', 'amb5_realm', 'amb5_spirit', 'jump', 'land', 'everlamp', 'oilpot', 'palanquin', 'gong', 'drum', 'porridge', 'kueh', 'bang', 'horse'],
-      7: ['bgm_00_interlude', 'bgm_ch7_storm63', 'vo_interlude_3', 'vo_interlude_3_azao', 'vo_ch7_liushu_bell', 'vo_ch7_liushu_bridge', 'amb4_realm', 'amb4_spirit', 'jump', 'land', 'bridgerope', 'bridgebell', 'sedanrope', 'riverlamp', 'boat', 'shrine', 'gong', 'drum', 'bell'],
-      8: ['bgm_08_orthodox', 'bgm_08_dispel', 'vo_ch8_mobius_sign', 'amb6_alley', 'amb6_dawn', 'jump', 'land', 'templebell', 'deepgong', 'doorring_rust', 'doorring_clear', 'gong', 'drum', 'bell'],
+      1: ['bgm_00_title', 'bgm_ch1_temple', 'vo_open_1', 'vo_open_2', 'vo_open_3', 'vo_open_4', 'vo_open_5', 'vo_ch1_adi_wet', 'vo_ch1_ayong_pole', 'vo_ch1_miaozhu_fire', 'vo_ch1_xiaoying_pa', 'amb_realm', 'amb_spirit', 'jump', 'land', 'rewind', 'boom', 'fate', 'incense', 'sticks', 'palanquin', 'candle', 'flag', 'lantern', 'beam', 'crackers', 'loudspeaker', 'horse', 'umbrella', 'gong', 'bell', 'answer_bell'],
+      2: ['bgm_00_interlude', 'bgm_ch2_street', 'vo_interlude_1', 'vo_interlude_1_liushu', 'vo_ch2_xishu_ripple', 'vo_ch2_acheng_eaves', 'vo_ch2_acheng_steady', 'vo_ch2_lianshen_vat', 'vo_ch2_xishu_rope', 'amb2_realm', 'amb2_spirit', 'jump', 'land', 'rewind', 'boom', 'incense', 'lantern', 'vat_splash', 'teasign_hook', 'umbrella', 'paper_rustle', 'crackers', 'palanquin', 'flag', 'drum', 'gong', 'bell', 'answer_bell', 'answer_drum', 'answer_gong'],
+      3: ['bgm_ch3_clan', 'vo_ch3_shuisheng_lie', 'amb3_realm', 'amb3_spirit', 'amb3_store', 'jump', 'land', 'rewind', 'boom', 'incense', 'book_flip', 'kettle_boil', 'camphor_chest', 'paper_rustle', 'horse', 'bell', 'drum', 'flag', 'crackers', 'borrowmouth', 'answer_bell', 'answer_drum'],
+      4: ['bgm_ch4_bridge', 'vo_ch4_azao_truth', 'amb4_realm', 'amb4_spirit', 'jump', 'land', 'rewind', 'boom', 'shrine', 'bridgerope', 'bridgebell', 'lantern', 'sedanrope', 'palanquin', 'paper_rustle', 'papercargo', 'riverlamp', 'boat', 'gong', 'drum', 'bell', 'borrowmouth', 'trade', 'waitstill', 'yieldcue', 'answer_bell', 'answer_drum', 'answer_gong'],
+      5: ['bgm_ch5_vigil', 'vo_ch5_acheng_twist', 'amb5_realm', 'amb5_spirit', 'jump', 'land', 'rewind', 'boom', 'everlamp', 'incense', 'candle', 'oilpot', 'palanquin', 'paper_rustle', 'horse', 'gong', 'drum', 'bang', 'porridge', 'kueh', 'answer_bell', 'answer_drum', 'answer_gong'],
+      6: ['bgm_00_interlude', 'bgm_ch6_dual', 'vo_interlude_2', 'vo_interlude_2_keeper', 'vo_interlude_2_azao', 'vo_ch6_keeper_horse', 'vo_ch6_keeper_fig', 'vo_ch6_keeper_burn', 'amb5_realm', 'amb5_spirit', 'jump', 'land', 'rewind', 'boom', 'everlamp', 'candle', 'oilpot', 'palanquin', 'paper_rustle', 'horse', 'gong', 'drum', 'bang', 'bell', 'porridge', 'kueh'],
+      7: ['bgm_00_interlude', 'bgm_ch7_storm63', 'vo_interlude_3', 'vo_interlude_3_azao', 'vo_ch7_liushu_bell', 'vo_ch7_liushu_bridge', 'amb4_realm', 'amb4_spirit', 'jump', 'land', 'rewind', 'boom', 'shrine', 'bridgerope', 'bridgebell', 'lantern', 'sedanrope', 'riverlamp', 'boat', 'gong', 'drum', 'bell'],
+      8: ['bgm_08_orthodox', 'bgm_08_dispel', 'vo_ch8_mobius_sign', 'amb6_alley', 'amb6_dawn', 'jump', 'land', 'rewind', 'boom', 'everlamp', 'incense', 'shrine', 'palanquin', 'lantern', 'paper_rustle', 'templebell', 'deepgong', 'sugong', 'suona', 'report_full', 'report_half', 'doorring_rust', 'doorring_clear', 'flag', 'sign', 'gong', 'drum', 'bell', 'answer_bell', 'answer_drum', 'answer_gong'],
     };
     this.audio.preloadSounds(chapterAudio[ch] ?? ['jump', 'land']);
 
@@ -6098,7 +6098,7 @@ export class YexunEngine {
     const sp = this.computeSpatialAudio(pos.x);
     // Play authentic spatial environmental sound matched to the target Chaoshan vessel
     if (targetId === 'vat') {
-      this.playNodeFx('lantern', 'vat', -3.5, 0.02, 0.9);
+      this.playNodeFx('vat_splash', 'vat', -3.5, 0.02, 0.96);
       this.audio.playClueChime();
     } else if (targetId === 'flag') {
       this.playNodeFx('flag', 'flag', -3.5);
@@ -6111,13 +6111,22 @@ export class YexunEngine {
     } else if (targetId === 'gong' || targetId === 'deepgong') {
       this.playNodeAnswer('gong', targetId);
     } else if (targetId === 'teatable') {
-      this.playNodeFx('candle', 'teatable', -4.0);
+      this.playNodeFx('kettle_boil', 'teatable', -4.0);
+    } else if (targetId === 'roster') {
+      this.playNodeFx('book_flip', 'roster', -4.0);
+    } else if (targetId === 'teasign') {
+      this.playNodeFx('teasign_hook', 'teasign', -4.0);
+    } else if (targetId === 'chest') {
+      this.playNodeFx('camphor_chest', 'chest', -4.0);
     } else if (targetId === 'oilpot') {
       this.playNodeFx('oilpot', 'oilpot', -4.0);
     } else if (targetId === 'everlamp' || targetId === 'censer' || targetId === 'hallcenser' || targetId === 'shrine') {
       this.playNodeFx('incense', targetId, -4.5);
-    } else if (targetId === 'horse' || targetId === 'paperfig' || targetId === 'sedanrem' || targetId === 'papercargo') {
+    } else if (targetId === 'horse') {
       this.playNodeFx('horse', targetId, -4.0);
+      this.audio.playSpiritHoverResonance(1, sp.pan, sp.atten);
+    } else if (targetId === 'paperfig' || targetId === 'sedanrem' || targetId === 'papercargo') {
+      this.playNodeFx(targetId === 'papercargo' ? 'papercargo' : 'paper_rustle', targetId, -4.0);
       this.audio.playSpiritHoverResonance(1, sp.pan, sp.atten);
     } else {
       this.playNodeFx('beam', targetId, -4.5);
@@ -7753,7 +7762,15 @@ export class YexunEngine {
       ['vat', 'teasign', 'umbrella', 'crackers', 'flag', 'drum', 'gong'].includes(this.current)
     ) {
       this.playNodeFx(
-        this.current === 'vat' ? 'lantern' : this.current === 'teasign' ? 'beam' : 'incense',
+        this.current === 'vat'
+          ? 'vat_splash'
+          : this.current === 'teasign'
+            ? 'teasign_hook'
+            : this.current === 'umbrella'
+              ? 'umbrella'
+              : this.current === 'flag'
+                ? 'flag'
+                : 'incense',
       );
       if (this.phase === 'tutorial') {
         this.phase = 'explore';
@@ -7801,7 +7818,7 @@ export class YexunEngine {
         break;
       }
       case 'vat':
-        this.playNodeFx('lantern');
+        this.playNodeFx('vat_splash');
         if (this.flags.vat_mirror) {
           this.say(
             '阿澄',
@@ -7841,7 +7858,7 @@ export class YexunEngine {
         }
         break;
       case 'teasign':
-        this.playNodeFx('beam');
+        this.playNodeFx('teasign_hook');
         if (this.flags.west_sealed) {
           this.say('阿澄', '顺兴厚布茶幌已稳稳挂死在下沿铁钩上卸去受力，茶铺危檐再无坠落之虞，红纸残魂也不会再往街西分神了。');
         } else if (!this.flags.lianshen_safe) {
@@ -7872,7 +7889,7 @@ export class YexunEngine {
         }
         break;
       case 'paperfig':
-        this.playNodeFx('horse');
+        this.playNodeFx('paper_rustle');
         if (this.phase !== 'playing') {
           if (this.phase === 'tutorial') {
             this.phase = 'explore';
@@ -7920,7 +7937,7 @@ export class YexunEngine {
         }
         break;
       case 'minisedan': {
-        this.playNodeFx('horse');
+        this.playNodeFx('paper_rustle');
         if (this.phase !== 'playing') {
           const firstCheck = !this.flags.sedan_checked;
           this.flags.sedan_checked = true;
@@ -8514,7 +8531,7 @@ export class YexunEngine {
         }
         break;
       case 'roster':
-        this.playNodeFx('sticks');
+        this.playNodeFx('book_flip');
         if (this.flags.archive_taken || this.keeperOut) {
           if (!this.flags.roster_tonight) {
             this.flags.roster_tonight = true;
@@ -8578,7 +8595,7 @@ export class YexunEngine {
         break;
       case 'teatable':
         this.lastSkill = 'teatable';
-        this.playNodeFx('candle');
+        this.playNodeFx('kettle_boil');
         if (!this.flags.archive_taken && !this.keeperOut) {
           this.keeperOut = true;
           this.ch3TeaLured = true;
@@ -8630,7 +8647,7 @@ export class YexunEngine {
         break;
       case 'bamboo':
         this.lastSkill = 'bamboo';
-        this.playNodeFx('beam');
+        this.playNodeFx('paper_rustle');
         if (!this.flags.memory_seen) {
           this.flags.memory_seen = true;
           this.syncCh3DynamicGraph();
@@ -8652,7 +8669,7 @@ export class YexunEngine {
         }
         break;
       case 'chest':
-        this.playNodeFx('beam');
+        this.playNodeFx('camphor_chest');
         if (!this.flags.chest_seen) {
           this.flags.chest_seen = true;
           this.say('阿澄', '箱盖轻响，箱底压着一张泛黄的封存清单，墨迹尚清：「纸轿一顶，拆存。」——当年封存拆轿确有实据。');
@@ -8671,7 +8688,7 @@ export class YexunEngine {
         }
         break;
       case 'sedanrem':
-        this.playNodeFx('horse');
+        this.playNodeFx('paper_rustle');
         if (!this.flags.remains_seen) {
           this.flags.remains_seen = true;
           this.flags.account_found = true;
@@ -9046,7 +9063,7 @@ export class YexunEngine {
   private bmOpenWindow(): void {
     this.bmWindowOpen = true;
     this.bmWindow = this.bmRound === 0 && !this.bmFirstDone ? 30.0 : 20.0;
-    this.playNodeFx('horse', 'paperfig', -6.0);
+    this.playNodeFx('paper_rustle', 'paperfig', -6.0);
     if (this.bmRound === 0 && !this.bmFirstDone) {
       this.guideNodeId = 'gong';
       this.say(
@@ -9316,7 +9333,7 @@ export class YexunEngine {
         }
         break;
       case 'paperfig':
-        this.playNodeFx('horse');
+        this.playNodeFx('paper_rustle');
         if (this.bmActive) {
           this.say('阿澄', '纸扎人的头停住了，嘴部纸响断续——它在借这张嘴说话。等它把碎句说出口，用相邻的响器回它的话。');
         } else if (this.opp4Pos !== '') {
@@ -9996,7 +10013,7 @@ export class YexunEngine {
         this.say('阿澄', '锣声贴着埕面过去，惊起一串回响。');
         break;
       case 'paperfig':
-        this.playNodeFx('horse');
+        this.playNodeFx('paper_rustle');
         if (this.wait5 && (this.graph[this.current] ?? []).includes(this.opp5Pos)) {
           this.say('阿澄', '它正在静候应答——它只认鼓、锣或神轿铃的回音。');
         } else if (this.opp5Pos !== '' && this.nodes[this.opp5Pos]) {
@@ -10070,7 +10087,7 @@ export class YexunEngine {
         }
         break;
       case 'sedanrem':
-        this.playNodeFx('horse');
+        this.playNodeFx('paper_rustle');
         if (this.wait5 && (this.graph[this.current] ?? []).includes(this.opp5Pos)) {
           this.say('阿澄', '它正在静候应答——它只认鼓、锣或神轿铃的回音。');
         } else if (!this.flags.remains5_seen) {
@@ -10486,7 +10503,7 @@ export class YexunEngine {
           }
           break;
         case 'paperfig':
-          this.playNodeFx('horse');
+          this.playNodeFx('paper_rustle');
           if (!this.flags.d6_s1) {
             this.guideNodeId = 'horse';
             this.say('陈阿灶', '管事叔正盯着供桌油壶——后廊那匹纸扎马的铜铃，才够把他引得背过身去。');
@@ -10551,7 +10568,7 @@ export class YexunEngine {
           }
           break;
         case 'sedanrem':
-          this.playNodeFx('horse');
+          this.playNodeFx('paper_rustle');
           if (this.flags.d6_s1 && !this.flags.d6_s2 && !this.ch7PaperSwapped) {
             this.say(
               '陈阿灶',
@@ -11707,7 +11724,7 @@ export class YexunEngine {
         }
         break;
       case 'paperfig':
-        this.playNodeFx('horse');
+        this.playNodeFx('paper_rustle');
         if (this.flags.update1) {
           this.say('阿澄', '纸扎人的头垂着，正对前方——近旁只剩我一个亡魂了。它指了一整夜，今夜，它歇了。');
         } else {
@@ -11992,8 +12009,10 @@ export class YexunEngine {
 
     this.lastActPos = { x: pos.x, y: pos.y - 12 };
     this.lastActAge = 0.0;
+    // Note: each chapter's act() handler already fires the exact spatialized prop SFX;
+    // only synthesize fallback micro-foley if no audio buffer has loaded yet.
     const sp = this.computeSpatialAudio(pos.x);
-    this.audio.playObjectFoley(actId, sp.pan, sp.atten);
+    this.audio.playObjectFoley(actId, sp.pan, sp.atten, true);
 
     const npcNames: Record<string, string> = {
       adi: '阿弟',
